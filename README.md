@@ -1,15 +1,40 @@
 # V-Bridge
 
-V-Bridge translates spoken Vietnamese into English for live meetings on Windows x64.
+Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
-## Download v5.0.0 for Windows x64
+## Download v5.0.0
 
-- [V-Bridge Lite installer (.exe, 84 MB)](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe)
-- [Whisper CPU offline package (.zip, 370 MB)](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip)
+| Download | Size | Use it for |
+| --- | ---: | --- |
+| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 84 MB | Install V-Bridge with Gemini live translation selected by default. |
+| [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
 
-## Setup
+![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v-bridge-live-translation.png)
 
-- **Lite** uses Gemini by default. Enter your Gemini API key on the Service and Voice tab.
-- **Whisper CPU** is optional and enables offline translation. Close V-Bridge, extract the ZIP so the `whisper` folder sits next to the V-Bridge executable, then reopen the app and select local Whisper.
+## Set up your first call
 
-© 2026 dominhhau. V-Bridge is based on Cicada. The V-Bridge EULA and Cicada license are included in the installer.
+1. Install V-Bridge Lite and open **V-Bridge** from the Start menu.
+2. In the second sidebar tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
+3. In the third sidebar tab, save your Gemini API key. Gemini requires an internet connection.
+4. In your meeting app, choose **CABLE Output** as the microphone if you use VB-Cable, and keep your headphones or speakers as the meeting output. Test the routing before joining a customer call.
+5. Press and hold **T** to speak, or choose **T** as a toggle. Wait for the recording indicator before speaking. When using Gemini, releasing or toggling **T** off stops microphone capture while the app finishes playing the translated audio.
+
+## Translation and voice controls
+
+- **Continuous translation** sends translations during the turn. **Translate after speaking** waits until you finish the turn.
+- The live view shows the microphone state, recognized Vietnamese, and English translation. You can also listen to the English audio on your headphones or speakers.
+- With Gemini, you can let the model approximate your speaking style or choose an English preset. Preview a preset through your local speakers or headphones before applying it to meetings.
+
+![V-Bridge service and voice settings showing Gemini, a masked API key, and voice preview controls](v-bridge-voice-settings.png)
+
+The screenshots show the Vietnamese interface included in v5.0.0.
+
+## Use Whisper offline
+
+1. Close V-Bridge and extract the Whisper CPU ZIP into the folder containing the V-Bridge executable. The default install folder is `%LOCALAPPDATA%\Programs\Meeting Voice Bridge`.
+2. Check that the extracted `whisper` folder is next to the executable.
+3. Reopen V-Bridge and switch the translation service to local Whisper. This mode uses a Windows English voice and works without a Gemini API key.
+
+## Credits and licensing
+
+© 2026 dominhhau. V-Bridge is based on [Cicada](https://github.com/wquguru/cicada). The V-Bridge EULA and the Cicada Apache 2.0 license are included in the installer. The offline package includes the Whisper and PhoWhisper licenses.
