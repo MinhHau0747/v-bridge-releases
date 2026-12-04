@@ -2,13 +2,13 @@
 
 Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
-[Download](#download-v500) · [Features](#features) · [Setup](#set-up-your-first-call) · [What’s new](#whats-new)
+[Download](#download-v501) · [Features](#features) · [Setup](#set-up-your-first-call) · [What’s new](#whats-new)
 
-## Download v5.0.0
+## Download v5.0.1
 
 | Download | Size | Use it for |
 | --- | ---: | --- |
-| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 84 MB | Install V-Bridge with Gemini live translation selected by default. |
+| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 83.9 MB | Install V-Bridge with Gemini live translation selected by default. |
 | [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
 
 ## Features
@@ -24,9 +24,9 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 
 ![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v-bridge-live-translation.png)
 
-![V-Bridge service and voice settings showing Gemini, a masked API key, and voice preview controls](v-bridge-voice-settings.png)
+![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v-bridge-voice-settings.png)
 
-The screenshots show the Vietnamese interface included in v5.0.0.
+The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1.
 
 ## Set up your first call
 
@@ -44,6 +44,7 @@ The screenshots show the Vietnamese interface included in v5.0.0.
 
 ## What's new
 
+- **[v5.0.1](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.0.1)** — The Frosted Acrylic layout brings recording controls together and adds a copy button to each transcript. Gemini playback buffers the first syllable, finishes speaking after you release **T**, and recovers from stalled turns. Smaller microphone messages reduce upload size.
 - **[v5.0.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.0.0)** — Windows x64 Lite installer with Gemini live translation and a separate Whisper CPU package for offline use.
 
 Open the [latest release](https://github.com/MinhHau0747/v-bridge-releases/releases/latest) for current downloads and release notes, or browse the [release history](https://github.com/MinhHau0747/v-bridge-releases/releases). To get GitHub notifications for new versions, choose **Watch → Custom → Releases** at the top of the repository.
