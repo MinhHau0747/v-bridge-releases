@@ -1,10 +1,10 @@
 # V-Bridge
 
-V-Bridge dịch giọng nói tiếng Việt sang tiếng Anh trong cuộc họp trên Windows x64.
+V-Bridge translates spoken Vietnamese into English for live meetings on Windows x64.
 
-[Tải V-Bridge trong GitHub Releases](../../releases).
+[Download V-Bridge from GitHub Releases](../../releases).
 
-- **Lite** dùng Gemini mặc định. Nhập API key trong **Dịch vụ và giọng**.
-- **Whisper CPU** là gói tùy chọn để dịch offline. Đóng V-Bridge, giải nén thư mục `whisper` cạnh EXE, mở lại app và chọn **Whisper trên máy**.
+- **Lite** uses Gemini by default. Enter your Gemini API key on the Service and Voice tab.
+- **Whisper CPU** is optional and enables offline translation. Close V-Bridge, extract the ZIP so the `whisper` folder sits next to the V-Bridge executable, then reopen the app and select local Whisper.
 
-© 2026 dominhhau. V-Bridge dựa trên Cicada. Giấy phép Cicada và EULA của V-Bridge đi kèm bộ cài.
+© 2026 dominhhau. V-Bridge is based on Cicada. The V-Bridge EULA and Cicada license are included in the installer.
