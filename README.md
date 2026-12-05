@@ -23,23 +23,23 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | Glossary and words to recognize | Add Vietnamese–English term pairs, choose a context and tone, and list names, products, or abbreviations Gemini should hear correctly. |
 | Optional recording | Save the Vietnamese from your microphone and the English that was played for each turn. Recording is off by default. |
 | Translation history | Search past turns with or without Vietnamese accents, filter by day or type, page through 5, 10, or 20 turns, and copy or replay any turn. History stays on your PC and is deleted after 30 days. |
-| Runs in the background | Start V-Bridge with Windows, keep it in the system tray when you close the window, and check for new versions from the **Thiết lập** (settings) tab. |
+| Runs in the background | Start V-Bridge with Windows, keep it in the system tray when you close the window, and check for new versions from the "Thiết lập" (settings) tab. |
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. Whisper runs only while it is the selected service. |
 
 ![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v5.0.1-frosted-acrylic-live-translation.png)
 
 ![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v5.0.1-frosted-acrylic-voice-settings.png)
 
-The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1. Since v5.1.0 the sidebar groups six tabs: **Phiên dịch** (translate) and **Lịch sử** (history), **Thiết bị** (devices) and **Dịch vụ và giọng** (service and voice), then **Thiết lập** (settings) and **Hướng dẫn** (guide).
+The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1. Since v5.1.0 the sidebar groups six tabs: "Phiên dịch" (translate) and "Lịch sử" (history), "Thiết bị" (devices) and "Dịch vụ và giọng" (service and voice), then "Thiết lập" (settings) and "Hướng dẫn" (guide).
 
 ## Set up your first call
 
 1. Install V-Bridge Lite and open **V-Bridge** from the Start menu.
-2. In the **Thiết bị** tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
-3. In the **Dịch vụ và giọng** tab, save your Gemini API key. Gemini requires an internet connection. Optionally open **Thuật ngữ và văn phong** to add your terms and the names Gemini should recognize.
+2. In the "Thiết bị" tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
+3. In the "Dịch vụ và giọng" tab, save your Gemini API key. Gemini requires an internet connection. Optionally open "Thuật ngữ và văn phong" to add your terms and the names Gemini should recognize.
 4. In your meeting app, choose **CABLE Output** as the microphone if you use VB-Cable, and keep your headphones or speakers as the meeting output. Test the routing before joining a customer call.
 5. Press and hold **T** to speak, or choose **T** as a toggle. Wait for the recording indicator before speaking.
-6. Optionally, in the **Thiết lập** tab, turn on start with Windows and choose whether the close button keeps V-Bridge in the system tray.
+6. Optionally, in the "Thiết lập" tab, turn on start with Windows and choose whether the close button keeps V-Bridge in the system tray.
 
 ## Use Whisper offline
 
@@ -49,14 +49,14 @@ The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1. Since v
 
 ## Your data
 
-Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meeting Voice Bridge VI-EN`, and your Gemini API key is stored there encrypted for your Windows account. History text and recordings are deleted after 30 days. You can stop saving history text in **Thiết lập**, delete all history from the **Lịch sử** tab, and leave recording off. With Gemini, your microphone audio is sent to Google for translation.
+Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meeting Voice Bridge VI-EN`, and your Gemini API key is stored there encrypted for your Windows account. History text and recordings are deleted after 30 days. You can stop saving history text in "Thiết lập", delete all history from the "Lịch sử" tab, and leave recording off. With Gemini, your microphone audio is sent to Google for translation.
 
 ## What's new
 
 - **[v5.1.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.1.0)**
   - **Faster turns:** no more 5–8 second wait when you speak again right after a turn. No trailing silence is sent to the meeting, and V-Bridge is ready about 5 seconds sooner after you release **T**.
-  - **Better translations:** a **Từ cần nhận đúng** (words to recognize) list, correct handling of "họp" (meeting), and example text in empty glossary boxes.
-  - **Recording and history:** optional per-turn recording and a **Lịch sử** tab with search, filters, pages, folding for long turns, copy, and replay. It stays fast even with 10,000 turns.
+  - **Better translations:** a "Từ cần nhận đúng" (words to recognize) list, correct handling of "họp" (meeting), and example text in empty glossary boxes.
+  - **Recording and history:** optional per-turn recording and a "Lịch sử" tab with search, filters, pages, folding for long turns, copy, and replay. It stays fast even with 10,000 turns.
   - **Settings tab:** start with Windows, close to the system tray, update check, and app information.
   - **Lighter in the background:** Whisper runs only when selected (saving about 3 GB of memory with Gemini) and always closes with V-Bridge. The translation service is remembered, devices refresh by themselves, and the installer is 6 MB smaller.
   - **Smoother interface:** grouped sidebar, sliding tab highlight, page transitions, word-by-word transcripts, a microphone level meter, and smooth folding sections.
