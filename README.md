@@ -1,4 +1,4 @@
-<h1><img src="v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge</h1>
+<h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge</h1>
 
 Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
@@ -27,12 +27,12 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. Whisper runs only while it is the selected service. |
 
 <p>
-  <img src="v5.1.0-live-translation.png" width="49%" alt="The Phiên dịch tab with the ready status, the English translation, and the recognized Vietnamese">
-  <img src="v5.1.0-history.png" width="49%" alt="The Lịch sử tab with search, filters, a folded long turn, and replay buttons">
+  <img src="assets/live-translation.png" width="49%" alt="The Phiên dịch tab with the ready status, the English translation, and the recognized Vietnamese">
+  <img src="assets/history.png" width="49%" alt="The Lịch sử tab with search, filters, a folded long turn, and replay buttons">
 </p>
 <p>
-  <img src="v5.1.0-service-and-voice.png" width="49%" alt="The Dịch vụ và giọng tab with Gemini selected, a saved API key, and English voice controls">
-  <img src="v5.1.0-settings.png" width="49%" alt="The Thiết lập tab with start with Windows, close button behavior, history text, and the update check">
+  <img src="assets/service-and-voice.png" width="49%" alt="The Dịch vụ và giọng tab with Gemini selected, a saved API key, and English voice controls">
+  <img src="assets/settings.png" width="49%" alt="The Thiết lập tab with start with Windows, close button behavior, history text, and the update check">
 </p>
 
 The screenshots show the Vietnamese interface in v5.1.0: "Phiên dịch" (translate), "Lịch sử" (history), "Dịch vụ và giọng" (service and voice), and "Thiết lập" (settings). The sidebar also has "Thiết bị" (devices) and "Hướng dẫn" (guide). The history shows sample turns.
