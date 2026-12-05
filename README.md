@@ -1,4 +1,4 @@
-# V-Bridge
+<h1><img src="v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge</h1>
 
 Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
