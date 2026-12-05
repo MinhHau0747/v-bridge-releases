@@ -2,14 +2,14 @@
 
 Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
-[Download](#download-v501) · [Features](#features) · [Setup](#set-up-your-first-call) · [What’s new](#whats-new)
+[Download](#download-v510) · [Features](#features) · [Setup](#set-up-your-first-call) · [What’s new](#whats-new)
 
-## Download v5.0.1
+## Download v5.1.0
 
 | Download | Size | Use it for |
 | --- | ---: | --- |
-| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 83.9 MB | Install V-Bridge with Gemini live translation selected by default. |
-| [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.0.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
+| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.5 MB | Install V-Bridge with Gemini live translation selected by default. |
+| [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
 
 ## Features
 
@@ -21,18 +21,20 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | Live text and local playback | View the Vietnamese transcript, English translation, and microphone status. Optionally listen to the translated audio on your own device. |
 | English voice selection | Let Gemini approximate your speaking style or browse, filter, and preview preset voices before applying one. |
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. |
+| Translation history | Search past turns by text, filter by day or by turns with audio or problems, and copy or replay them. Long turns stay folded until you open them. History is stored only on your PC and deleted after 30 days. |
+| Runs in the background | Start V-Bridge with Windows and keep it in the system tray when you close the window, then check for new versions from the settings tab. |
 
 ![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v5.0.1-frosted-acrylic-live-translation.png)
 
 ![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v5.0.1-frosted-acrylic-voice-settings.png)
 
-The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1.
+The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1. In v5.1.0 the sidebar also has **Lịch sử** (history) and **Thiết lập** (settings) tabs.
 
 ## Set up your first call
 
 1. Install V-Bridge Lite and open **V-Bridge** from the Start menu.
-2. In the second sidebar tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
-3. In the third sidebar tab, save your Gemini API key. Gemini requires an internet connection.
+2. In the **Thiết bị** (devices) tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
+3. In the **Dịch vụ và giọng** (service and voice) tab, save your Gemini API key. Gemini requires an internet connection.
 4. In your meeting app, choose **CABLE Output** as the microphone if you use VB-Cable, and keep your headphones or speakers as the meeting output. Test the routing before joining a customer call.
 5. Press and hold **T** to speak, or choose **T** as a toggle. Wait for the recording indicator before speaking.
 
