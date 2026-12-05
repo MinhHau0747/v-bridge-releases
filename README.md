@@ -22,9 +22,9 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | English voice selection | Let Gemini approximate your speaking style or browse, filter, and preview preset voices before applying one. |
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. |
 
-![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v-bridge-live-translation.png)
+![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v5.0.1-frosted-acrylic-live-translation.png)
 
-![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v-bridge-voice-settings.png)
+![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v5.0.1-frosted-acrylic-voice-settings.png)
 
 The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1.
 
