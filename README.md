@@ -26,11 +26,16 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | Runs in the background | Start V-Bridge with Windows, keep it in the system tray when you close the window, and check for new versions from the "Thiết lập" (settings) tab. |
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. Whisper runs only while it is the selected service. |
 
-![V-Bridge live translation screen showing the microphone status, English translation, and Vietnamese transcript](v5.0.1-frosted-acrylic-live-translation.png)
+<p>
+  <img src="v5.1.0-live-translation.png" width="49%" alt="The Phiên dịch tab with the ready status, the English translation, and the recognized Vietnamese">
+  <img src="v5.1.0-history.png" width="49%" alt="The Lịch sử tab with search, filters, a folded long turn, and replay buttons">
+</p>
+<p>
+  <img src="v5.1.0-service-and-voice.png" width="49%" alt="The Dịch vụ và giọng tab with Gemini selected, a saved API key, and English voice controls">
+  <img src="v5.1.0-settings.png" width="49%" alt="The Thiết lập tab with start with Windows, close button behavior, history text, and the update check">
+</p>
 
-![V-Bridge service and voice settings showing Gemini, the API key field, and voice preview controls](v5.0.1-frosted-acrylic-voice-settings.png)
-
-The screenshots show the Vietnamese Frosted Acrylic interface in v5.0.1. Since v5.1.0 the sidebar groups six tabs: "Phiên dịch" (translate) and "Lịch sử" (history), "Thiết bị" (devices) and "Dịch vụ và giọng" (service and voice), then "Thiết lập" (settings) and "Hướng dẫn" (guide).
+The screenshots show the Vietnamese interface in v5.1.0: "Phiên dịch" (translate), "Lịch sử" (history), "Dịch vụ và giọng" (service and voice), and "Thiết lập" (settings). The sidebar also has "Thiết bị" (devices) and "Hướng dẫn" (guide). The history shows sample turns.
 
 ## Set up your first call
 
