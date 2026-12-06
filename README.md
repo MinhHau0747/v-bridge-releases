@@ -8,9 +8,9 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 
 | Download | Size | Use it for |
 | --- | ---: | --- |
-| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.5 MB | Install V-Bridge with Gemini live translation selected by default. Recommended for most people. |
+| **[V-Bridge portable for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/V-Bridge-5.2.0-Portable-win-x64.zip) (Recommended)** | 76.2 MB | Run V-Bridge from a folder without installing it. Extract the whole ZIP first, then open `MeetingVoiceBridge-v5.exe`. Uses Gemini live translation. |
+| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.5 MB | Install V-Bridge with a Start menu shortcut and an uninstaller. Gemini live translation is selected by default. |
 | [V-Bridge full installer for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.6 GB | Install V-Bridge with offline Whisper for CPU and NVIDIA GPUs already included. |
-| [V-Bridge portable for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/V-Bridge-5.2.0-Portable-win-x64.zip) | 76.2 MB | Run V-Bridge from a folder without installing it. Extract the whole ZIP first. Gemini only. |
 | [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
 
 ## Features
@@ -43,7 +43,7 @@ The screenshots show the Translate, History, Service and voice, and Settings tab
 
 ## Set up your first call
 
-1. Install V-Bridge Lite and open **V-Bridge** from the Start menu. The first time, choose the interface language: English or Vietnamese. You can change it later in the "Settings" tab.
+1. Extract the portable ZIP to a fixed folder, such as `Documents\V-Bridge`, and open `MeetingVoiceBridge-v5.exe`. If you installed Lite instead, open **V-Bridge** from the Start menu. The first time, choose the interface language: English or Vietnamese. You can change it later in the "Settings" tab.
 2. In the "Devices" tab, select your physical microphone and virtual audio device. If you use VB-Cable, you can launch its installer from this tab. Windows may ask for administrator permission to install the driver.
 3. In the "Service and voice" tab, save your Gemini API key. Gemini requires an internet connection. Optionally open "Glossary and style" to add your terms and the names Gemini should recognize.
 4. In your meeting app, choose **CABLE Output** as the microphone if you use VB-Cable, and keep your headphones or speakers as the meeting output. Test the routing before joining a customer call.
