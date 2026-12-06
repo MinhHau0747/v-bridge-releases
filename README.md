@@ -30,16 +30,14 @@ Speak Vietnamese in a meeting and send the English translation to the call throu
 | Runs in the background | Start V-Bridge with Windows, keep it in the system tray when you close the window, and check for new versions from the "Settings" tab. |
 | Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. Whisper runs only while it is the selected service. |
 
-<p>
-  <img src="assets/live-translation.png" width="49%" alt="The Translate tab with the recognized Vietnamese in small text, the English translation in large text, and the button that opens the meeting bar">
-  <img src="assets/history.png" width="49%" alt="The History tab with search, filters, a folded long turn, and replay buttons">
-</p>
-<p>
-  <img src="assets/service-and-voice.png" width="49%" alt="The Service and voice tab with Gemini selected, a saved API key, and English voice controls">
-  <img src="assets/settings.png" width="49%" alt="The Settings tab with the app language, the light or dark theme, and start with Windows">
-</p>
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="assets/live-translation.png" alt="The Translate tab with the recognized Vietnamese in small text, the English translation in large text, and the button that opens the meeting bar, in the light theme"> | <img src="assets/live-translation-dark.png" alt="The Translate tab with the recognized Vietnamese in small text, the English translation in large text, and the button that opens the meeting bar, in the dark theme"> |
+| <img src="assets/history.png" alt="The History tab with search, filters, a folded long turn, and replay buttons, in the light theme"> | <img src="assets/history-dark.png" alt="The History tab with search, filters, a folded long turn, and replay buttons, in the dark theme"> |
+| <img src="assets/service-and-voice.png" alt="The Service and voice tab with Gemini selected, a saved API key, and English voice controls, in the light theme"> | <img src="assets/service-and-voice-dark.png" alt="The Service and voice tab with Gemini selected, a saved API key, and English voice controls, in the dark theme"> |
+| <img src="assets/settings.png" alt="The Settings tab with the app language, the light or dark theme, and start with Windows, in the light theme"> | <img src="assets/settings-dark.png" alt="The Settings tab with the app language, the light or dark theme, and start with Windows, in the dark theme"> |
 
-The screenshots show the Translate, History, Service and voice, and Settings tabs of v5.2.0 in the light theme. The app interface is in Vietnamese, and the history shows sample turns.
+The screenshots show the Translate, History, Service and voice, and Settings tabs of v5.2.0 in the light and dark themes. The app interface is in Vietnamese, and the history shows sample turns.
 
 ## Set up your first call
 
@@ -65,7 +63,7 @@ Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meetin
 ## What's new
 
 - **[v5.2.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.2.0)**
-  - **New look:** light and dark themes, a redesigned "Translate" page with large English text, and a floating bar to keep over your meeting app.
+  - **New look:** a new neon app icon, light and dark themes, a redesigned "Translate" page with large English text, and a floating bar to keep over your meeting app.
   - **English or Vietnamese interface:** choose it on first launch, in "Settings", or in the installer.
   - **Steadier live captions:** long turns no longer flicker or fill the page.
   - **More reliable English audio:** fewer dropouts when your PC is busy, and Gemini audio in other formats still plays at the right speed.
