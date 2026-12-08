@@ -79,30 +79,32 @@ Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meetin
 
 ```mermaid
 flowchart LR
-    subgraph IN["Input: your voice"]
-        MIC["Physical microphone"] --> CAP["WASAPI capture<br/>16 kHz, mono, 16-bit PCM"]
-        CAP --> ONSET{"Speech onset?<br/>3 loud 10 ms frames"}
-        ONSET -- "not yet" --> PRE["Keep the last 160 ms<br/>as pre-roll"]
-        PRE --> ONSET
-        ONSET -- "yes" --> OPEN["Send pre-roll and onset<br/>in one message"]
-        OPEN --> CHUNK["Stream 25 ms chunks"]
-        CHUNK --> REL["Release T: pad with up to 2.7 s<br/>of silence, then end the stream"]
+    subgraph IN["1 · Input: your Vietnamese"]
+        direction TB
+        a1["Physical microphone"] --> a2["WASAPI capture<br/>16 kHz · mono · 16-bit"]
+        a2 --> a3["Wait for speech<br/>keep 160 ms before it"]
+        a3 --> a4["Stream 25 ms chunks"]
+        a4 --> a5["Release T<br/>send silence, end stream"]
     end
-    subgraph AI["Gemini Live"]
-        WS["WebSocket<br/>Base64 PCM"]
+    G(["Gemini Live<br/>WebSocket"])
+    subgraph OUT["2 · Output: English voice"]
+        direction TB
+        b1["English audio 24 kHz<br/>and live captions"] --> b2["Resample if needed"]
+        b2 --> b3["Drop trailing silence"]
+        b3 --> b4["WASAPI playback<br/>160 ms opening buffer"]
+        b4 --> b5["Virtual microphone<br/>VB-Cable or Steam"]
+        b5 --> b6["Meeting app<br/>Meet · Teams · Zoom"]
     end
-    subgraph OUT["Output: English voice"]
-        RX["English PCM 24 kHz<br/>and live transcripts"] --> RS["Resample to 24 kHz<br/>if another rate arrives"]
-        RS --> GATE["Silence gate: after you release T,<br/>hold silence and drop the trailing pause"]
-        GATE --> SPK["WASAPI playback<br/>160 ms opening buffer"]
-        SPK --> VMIC["Virtual microphone<br/>VB-Cable / Steam"]
-        SPK -. "optional" .-> HP["Your headphones"]
-        VMIC --> MEET["Meet, Teams, Zoom, Slack"]
-    end
-    CHUNK --> WS
-    REL --> WS
-    WS --> RX
-    RX --> UI["Vietnamese and English captions<br/>History and optional recording"]
+    IN --> G --> OUT
+
+    classDef inp fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef out fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef ai fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    class a1,a2,a3,a4,a5 inp
+    class b1,b2,b3,b4,b5,b6 out
+    class G ai
+    style IN fill:transparent,stroke:#3b82f6,stroke-dasharray:4 3
+    style OUT fill:transparent,stroke:#22c55e,stroke-dasharray:4 3
 ```
 
 1. **Capture:** V-Bridge opens your microphone in WASAPI shared mode and asks Windows to convert it to 16 kHz mono 16-bit PCM, the format Gemini expects.
@@ -117,17 +119,30 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    MIC["Physical microphone"] --> CAP["WASAPI capture<br/>16 kHz mono PCM"]
-    CAP --> SEG["Split into phrases<br/>100 Hz high-pass, voice gate,<br/>0.54 s pause, 6 s max"]
-    SEG --> GAIN["Level the volume<br/>up to 2.5x"]
-    GAIN --> WAV["WAV phrase"]
-    WAV --> WH["whisper-server on 127.0.0.1<br/>CPU or CUDA"]
-    WH --> EN["English text<br/>and Vietnamese transcript"]
-    EN --> GL["Apply glossary"]
-    GL --> TTS["Windows English voice"]
-    TTS --> SPK["WASAPI playback"]
-    SPK --> VMIC["Virtual microphone"]
-    VMIC --> MEET["Meeting app"]
+    subgraph IN["1 · Input: your Vietnamese"]
+        direction TB
+        a1["Physical microphone"] --> a2["WASAPI capture<br/>16 kHz · mono · 16-bit"]
+        a2 --> a3["Split into phrases<br/>at 0.54 s pauses"]
+        a3 --> a4["Level the volume"]
+    end
+    W(["whisper-server<br/>on your PC"])
+    subgraph OUT["2 · Output: English voice"]
+        direction TB
+        b1["English text"] --> b2["Apply glossary"]
+        b2 --> b3["Windows English voice"]
+        b3 --> b4["Virtual microphone"]
+        b4 --> b5["Meeting app"]
+    end
+    IN --> W --> OUT
+
+    classDef inp fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef out fill:#dcfce7,stroke:#22c55e,color:#14532d
+    classDef ai fill:#fef3c7,stroke:#f59e0b,color:#78350f
+    class a1,a2,a3,a4 inp
+    class b1,b2,b3,b4,b5 out
+    class W ai
+    style IN fill:transparent,stroke:#3b82f6,stroke-dasharray:4 3
+    style OUT fill:transparent,stroke:#22c55e,stroke-dasharray:4 3
 ```
 
 In offline mode nothing leaves your PC. V-Bridge splits your speech into phrases at short pauses, levels the volume, and sends each phrase to a local Whisper server, which translates it to English. The English is read aloud with a Windows voice and played into the virtual microphone.
