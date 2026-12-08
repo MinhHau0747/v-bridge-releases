@@ -2,7 +2,7 @@
 
 Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
 
-[Download](#download-v520) · [Features](#features) · [Setup](#set-up-your-first-call) · [What’s new](#whats-new)
+[Download](#download-v520) · [Features](#features) · [Setup](#set-up-your-first-call) · [How it works](#how-it-works) · [What’s new](#whats-new)
 
 ## Download v5.2.0
 
@@ -59,6 +59,78 @@ The full installer already includes Whisper. If you installed Lite:
 ## Your data
 
 Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meeting Voice Bridge VI-EN`, and your Gemini API key is stored there encrypted for your Windows account. History text and recordings are deleted after 30 days. You can stop saving history text in "Settings", delete all history from the "History" tab, and leave recording off. With Gemini, your microphone audio is sent to Google for translation.
+
+## How it works
+
+### Built with
+
+| Part | Language and technology |
+| --- | --- |
+| App and interface | **C#** on **.NET 10**, WPF with the interface written in code (no XAML), and no third-party NuGet packages |
+| Audio capture and playback | Windows **Core Audio (WASAPI)** and MMDevice called from C# through COM interop, with audio threads raised through MMCSS |
+| Live translation | **Gemini Live** translate model over a WebSocket, sending and receiving raw 16-bit PCM |
+| Offline translation | **whisper.cpp** (`whisper-server.exe`, C/C++) on CPU or NVIDIA CUDA, with Whisper and PhoWhisper models, running only on `127.0.0.1` |
+| Offline English voice | Windows speech synthesis (WinRT `SpeechSynthesizer`) |
+| Virtual microphone | VB-Cable or Steam Streaming Microphone |
+| Installer | **Inno Setup** (Pascal script) |
+| Build and test scripts | **Bash** and **Python** |
+
+### Audio flow with Gemini (live)
+
+```mermaid
+flowchart LR
+    subgraph IN["Input: your voice"]
+        MIC["Physical microphone"] --> CAP["WASAPI capture<br/>16 kHz, mono, 16-bit PCM"]
+        CAP --> ONSET{"Speech onset?<br/>3 loud 10 ms frames"}
+        ONSET -- "not yet" --> PRE["Keep the last 160 ms<br/>as pre-roll"]
+        PRE --> ONSET
+        ONSET -- "yes" --> OPEN["Send pre-roll and onset<br/>in one message"]
+        OPEN --> CHUNK["Stream 25 ms chunks"]
+        CHUNK --> REL["Release T: pad with up to 2.7 s<br/>of silence, then end the stream"]
+    end
+    subgraph AI["Gemini Live"]
+        WS["WebSocket<br/>Base64 PCM"]
+    end
+    subgraph OUT["Output: English voice"]
+        RX["English PCM 24 kHz<br/>and live transcripts"] --> RS["Resample to 24 kHz<br/>if another rate arrives"]
+        RS --> GATE["Silence gate: after you release T,<br/>hold silence and drop the trailing pause"]
+        GATE --> SPK["WASAPI playback<br/>160 ms opening buffer"]
+        SPK --> VMIC["Virtual microphone<br/>VB-Cable / Steam"]
+        SPK -. "optional" .-> HP["Your headphones"]
+        VMIC --> MEET["Meet, Teams, Zoom, Slack"]
+    end
+    CHUNK --> WS
+    REL --> WS
+    WS --> RX
+    RX --> UI["Vietnamese and English captions<br/>History and optional recording"]
+```
+
+1. **Capture:** V-Bridge opens your microphone in WASAPI shared mode and asks Windows to convert it to 16 kHz mono 16-bit PCM, the format Gemini expects.
+2. **Detect speech:** nothing is uploaded until speech starts (three 10 ms frames in a row above the level threshold). The 160 ms before that point is kept, so the first syllable is not cut.
+3. **Stream:** the opening is sent in one message, then the rest in 25 ms chunks while you hold **T**.
+4. **End the turn:** when you release **T**, V-Bridge sends enough silence for Gemini to finish the last words, then ends the audio stream. The session closes after 6 seconds without new English.
+5. **Receive:** Gemini returns English speech as 24 kHz PCM together with the Vietnamese and English text. Audio at any other rate is resampled with a band-limited (windowed sinc) filter so it plays at the right speed.
+6. **Play:** a silence gate keeps the natural pauses between phrases but drops the silence after the turn, so the next turn can play sooner. A 160 ms opening buffer prevents a clipped first syllable. Playback goes to the virtual microphone, which your meeting app uses as its microphone, and optionally to your headphones too.
+7. **Next turn:** a new turn starts playing once the previous English has finished.
+
+### Audio flow with Whisper (offline)
+
+```mermaid
+flowchart LR
+    MIC["Physical microphone"] --> CAP["WASAPI capture<br/>16 kHz mono PCM"]
+    CAP --> SEG["Split into phrases<br/>100 Hz high-pass, voice gate,<br/>0.54 s pause, 6 s max"]
+    SEG --> GAIN["Level the volume<br/>up to 2.5x"]
+    GAIN --> WAV["WAV phrase"]
+    WAV --> WH["whisper-server on 127.0.0.1<br/>CPU or CUDA"]
+    WH --> EN["English text<br/>and Vietnamese transcript"]
+    EN --> GL["Apply glossary"]
+    GL --> TTS["Windows English voice"]
+    TTS --> SPK["WASAPI playback"]
+    SPK --> VMIC["Virtual microphone"]
+    VMIC --> MEET["Meeting app"]
+```
+
+In offline mode nothing leaves your PC. V-Bridge splits your speech into phrases at short pauses, levels the volume, and sends each phrase to a local Whisper server, which translates it to English. The English is read aloud with a Windows voice and played into the virtual microphone.
 
 ## What's new
 
