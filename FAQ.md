@@ -6,7 +6,7 @@ Choose **Portable** to extract and run, **Lite** for a Start menu shortcut and u
 
 ### Is V-Bridge free? Do I need a key?
 
-The [EULA](LICENSE.md) permits free personal and work use. Cloud services can charge separately. Two-way listening requires internet access and a Gemini API key. Vietnamese-to-English translation with [local Whisper](README.md#use-whisper-offline) and Windows speech can run offline.
+The [EULA](EULA-Bridge.txt) permits free personal and work use. Cloud services can charge separately. Two-way listening requires internet access and a Gemini API key. Vietnamese-to-English translation with [local Whisper](README.md#use-whisper-offline) and Windows speech can run offline.
 
 ### Why can I hear the translation but nobody in the meeting can?
 

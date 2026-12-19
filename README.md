@@ -2,11 +2,14 @@
 
 [![Version 5.7.6](https://img.shields.io/badge/version-5.7.6-7655ce)](CHANGELOG.md)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#downloads-for-windows-x64)
-[![Free to use](https://img.shields.io/badge/free_to_use-238636)](LICENSE.md)
-[![Proprietary](https://img.shields.io/badge/proprietary-995411)](LICENSE.md)
+[![Free to use](https://img.shields.io/badge/free_to_use-238636)](EULA-Bridge.txt)
+[![App proprietary](https://img.shields.io/badge/app-proprietary-995411)](EULA-Bridge.txt)
+[![Documentation Apache-2.0](https://img.shields.io/badge/docs-Apache--2.0-2664ad)](LICENSE.md)
 [![GitHub release downloads](https://img.shields.io/github/downloads/MinhHau0747/v-bridge-releases/total?label=downloads)](https://github.com/MinhHau0747/v-bridge-releases/releases)
 
 **Speak Vietnamese. Hear replies in Vietnamese.** V-Bridge sends your English translation to a virtual microphone and translates the other side of the call into Vietnamese captions or speech. Use it with Google Meet, Teams, Zoom or another Windows app that accepts a virtual microphone.
+
+**[Apache-2.0](LICENSE.md) applies only to the original public documentation text.** The Windows app is proprietary and covered by the [V-Bridge EULA](EULA-Bridge.txt).
 
 **[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/V-Bridge-5.7.6-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
 
@@ -14,7 +17,7 @@
 
 *The overview and animations show v5.7.5. The history examples below use fictional conversations in v5.7.6.*
 
-[FAQ](FAQ.md) · [Privacy](PRIVACY.md) · [License](LICENSE.md) · [Changelog](CHANGELOG.md) · [Report a bug](CONTRIBUTING.md) · [Security](SECURITY.md)
+[FAQ](FAQ.md) · [Privacy](PRIVACY.md) · [App EULA](EULA-Bridge.txt) · [Docs license](LICENSE.md) · [Changelog](CHANGELOG.md) · [Report a bug](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Downloads for Windows x64
 
@@ -80,6 +83,8 @@ New installations start in dark mode. Your saved theme is kept when you upgrade.
 
 ## Tiếng Việt
 
+[Apache-2.0](LICENSE.md) chỉ áp dụng cho phần văn bản tài liệu công khai thuộc quyền của tác giả. Ứng dụng V-Bridge vẫn theo [thỏa thuận sử dụng riêng](EULA-Bridge.txt).
+
 Bản 5.7.6 dùng nền tối khi cài mới và giữ lựa chọn giao diện đã lưu khi cập nhật. Trong **Thiết lập**, bạn có thể tắt hiệu ứng và chọn thời gian tiết kiệm RAM khi chạy nền (30 giây, 1 phút hoặc 5 phút).
 
 1. Tải **Portable**, giải nén toàn bộ rồi mở `MeetingVoiceBridge-v5.exe`. Chọn giao diện tiếng Việt.
@@ -113,6 +118,12 @@ Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meetin
 
 With Gemini listening, English audio and configured context may be sent to Google. App capture can include other tabs and child processes. Device capture includes notifications and other applications. Get permission before sharing audio. Check your recording and history settings before joining a call.
 
+## Languages
+
+![C# 84.27%, HTML 8.26%, Python 3.84%, Inno Setup 2.38%, JavaScript 0.87%, Shell 0.38%](assets/languages.png)
+
+GitHub Linguist breakdown by file size for the private V-Bridge 5.7.6 source repository. This public repository hosts downloads and documentation.
+
 ## How it works
 
 - **Speak** — microphone → V-Bridge → English audio → virtual microphone → meeting.
@@ -129,9 +140,13 @@ Open the [latest release](https://github.com/MinhHau0747/v-bridge-releases/relea
 
 ## Credits and licensing
 
-© 2026 dominhhau. V-Bridge is based on [Cicada](https://github.com/wquguru/cicada). The V-Bridge EULA and the Cicada Apache 2.0 license are included in the installer. The offline package includes the Whisper and PhoWhisper licenses.
+© 2026 dominhhau.
 
-[Original Vietnamese EULA](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+- **Documentation.** The author licenses the original text they own in the public Markdown guides under the [Apache License, Version 2.0](LICENSE.md). This grant excludes the application, source code, binaries, branding, screenshots, animations, videos, license texts and third-party material.
+- **Application.** The [original EULA](EULA-Bridge.txt) governs the proprietary portions of V-Bridge. The documentation license grants no additional rights to the app.
+- **Third-party components.** V-Bridge is based on [Cicada](https://github.com/wquguru/cicada). The V-Bridge EULA and the Cicada Apache 2.0 license are included in the installer. The offline package includes the Whisper and PhoWhisper licenses.
+
+[Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Help and community
 

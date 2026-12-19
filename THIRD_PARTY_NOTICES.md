@@ -1,6 +1,6 @@
 # Third-party notices
 
-© 2026 dominhhau. The [V-Bridge agreement](LICENSE.md) covers the original Bridge portions described in that agreement. Each component below keeps its own terms. The restrictions in section 3 of the agreement do not reduce the rights granted by those licenses.
+© 2026 dominhhau. The [V-Bridge agreement](EULA-Bridge.txt) covers the original Bridge portions described in that agreement. Each component below keeps its own terms. The restrictions in section 3 of the agreement do not reduce the rights granted by those licenses.
 
 | Component | License or terms | Where to find the notice in the download |
 | --- | --- | --- |
