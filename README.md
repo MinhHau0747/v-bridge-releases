@@ -1,5 +1,11 @@
 <h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge 5.7.5</h1>
 
+[![Version 5.7.5](https://img.shields.io/badge/version-5.7.5-7655ce)](CHANGELOG.md)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#downloads-for-windows-x64)
+[![Free to use](https://img.shields.io/badge/free_to_use-238636)](LICENSE.md)
+[![Proprietary](https://img.shields.io/badge/proprietary-995411)](LICENSE.md)
+[![GitHub release downloads](https://img.shields.io/github/downloads/MinhHau0747/v-bridge-releases/total?label=downloads)](https://github.com/MinhHau0747/v-bridge-releases/releases)
+
 **Speak Vietnamese. Hear replies in Vietnamese.** V-Bridge sends your English translation to a virtual microphone and translates the other side of the call into Vietnamese captions or speech. Use it with Google Meet, Teams, Zoom or another Windows app that accepts a virtual microphone.
 
 **[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
@@ -7,6 +13,8 @@
 ![Get started with V-Bridge in three steps — connect a service, select a microphone and try translating](assets/get-started-575-dark.gif)
 
 *Screenshots and animations use sample conversations rendered with the 5.7.5 interface. The timing is illustrative.*
+
+[FAQ](FAQ.md) · [Privacy](PRIVACY.md) · [License](LICENSE.md) · [Changelog](CHANGELOG.md) · [Report a bug](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Downloads for Windows x64
 
@@ -102,28 +110,17 @@ With Gemini listening, English audio and configured context may be sent to Googl
 ## What's new
 
 - **[v5.7.5](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)** — Two-way translation, per-app listening, floating captions, project glossaries, new voice controls and improved layout at high display scaling.
-- **[v5.3.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.3.0)**
-  - **Only your voice near the mic:** colleagues talking around you are no longer translated. Pick Quiet, Office or Noisy, or fine-tune the level, and Windows noise reduction turns on when your microphone has it.
-  - **Voices:** "My voice" keeps the preset voice closest to your pitch, plus an experimental Google replicated voice and Ling cloned voice.
-  - **Ling is back** as a translation service.
-- **[v5.2.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.2.0)**
-  - **New look:** a new neon app icon, light and dark themes, a redesigned "Translate" page with large English text, and a floating bar to keep over your meeting app.
-  - **English or Vietnamese interface:** choose it on first launch, in "Settings", or in the installer.
-  - **Steadier live captions:** long turns no longer flicker or fill the page.
-  - **More reliable English audio:** fewer dropouts when your PC is busy, and Gemini audio in other formats still plays at the right speed.
-  - **More downloads:** a full installer with offline Whisper included, and a portable version that runs without installing.
-- **[v5.1.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.1.0)**
-  - **Faster turns:** no more 5–8 second wait when you speak again right after a turn. No trailing silence is sent to the meeting, and V-Bridge is ready about 5 seconds sooner after you release **T**.
-  - **Better translations:** a "Words to recognize" list, correct handling of "họp" (meeting), and example text in empty glossary boxes.
-  - **Recording and history:** optional per-turn recording and a "History" tab with search, filters, pages, folding for long turns, copy, and replay. It stays fast even with 10,000 turns.
-  - **Settings tab:** start with Windows, close to the system tray, update check, and app information.
-  - **Lighter in the background:** Whisper runs only when selected (saving about 3 GB of memory with Gemini) and always closes with V-Bridge. The translation service is remembered, devices refresh by themselves, and the installer is 6 MB smaller.
-  - **Smoother interface:** grouped sidebar, sliding tab highlight, page transitions, word-by-word transcripts, a microphone level meter, and smooth folding sections.
-- **[v5.0.1](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.0.1)** — The Frosted Acrylic layout brings recording controls together and adds a copy button to each transcript. Gemini playback buffers the first syllable, finishes speaking after you release **T**, and recovers from stalled turns. Smaller microphone messages reduce upload size.
-- **[v5.0.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.0.0)** — Windows x64 Lite installer with Gemini live translation and a separate Whisper CPU package for offline use.
+
+[Read the full changelog](CHANGELOG.md)
 
 Open the [latest release](https://github.com/MinhHau0747/v-bridge-releases/releases/latest) for current downloads and release notes, or browse the [release history](https://github.com/MinhHau0747/v-bridge-releases/releases). To get GitHub notifications for new versions, choose **Watch → Custom → Releases** at the top of the repository.
 
 ## Credits and licensing
 
 © 2026 dominhhau. V-Bridge is based on [Cicada](https://github.com/wquguru/cicada). The V-Bridge EULA and the Cicada Apache 2.0 license are included in the installer. The offline package includes the Whisper and PhoWhisper licenses.
+
+[Original Vietnamese EULA](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Help and community
+
+[Common questions](FAQ.md) · [Feedback and contributions](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Privacy](PRIVACY.md) · [Report a vulnerability privately](SECURITY.md)
