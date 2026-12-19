@@ -1,45 +1,71 @@
-<h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge</h1>
+<h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge 5.7.5</h1>
 
-Speak Vietnamese in a meeting and send the English translation to the call through a virtual microphone. V-Bridge runs on Windows x64 and works with Google Meet, Microsoft Teams, Zoom, and Slack Huddles when they use the configured virtual microphone.
+**Speak Vietnamese. Hear replies in Vietnamese.** V-Bridge sends your English translation to a virtual microphone and translates the other side of the call into Vietnamese captions or speech. Use it with Google Meet, Teams, Zoom or another Windows app that accepts a virtual microphone.
 
-[Download](#download-v530) · [Features](#features) · [Setup](#set-up-your-first-call) · [How it works](#how-it-works) · [What’s new](#whats-new)
+**[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
 
-## Download v5.3.0
+![Two-way conversation in V-Bridge](assets/two-way-575.gif)
 
-| Download | Size | Use it for |
+*Screenshots and animations use sample conversations rendered with the 5.7.5 interface. The timing is illustrative.*
+
+## Downloads for Windows x64
+
+| Download | Size | Choose this if you want to… |
 | --- | ---: | --- |
-| **[V-Bridge portable for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/V-Bridge-5.3.0-Portable-win-x64.zip) (Recommended)** | 76.2 MB | Run V-Bridge from a folder without installing it. Extract the whole ZIP first, then open `MeetingVoiceBridge-v5.exe`. Uses Gemini live translation. |
-| [V-Bridge Lite for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.5 MB | Install V-Bridge with a Start menu shortcut and an uninstaller. Gemini live translation is selected by default. |
-| [V-Bridge full installer for Windows x64](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.6 GB | Install V-Bridge with offline Whisper for CPU and NVIDIA GPUs already included. |
-| [Whisper CPU offline package](https://github.com/MinhHau0747/v-bridge-releases/releases/latest/download/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 370 MB | Add offline translation after installing Lite. |
+| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip) | 76.6 MB | Extract and run without installing. |
+| [Lite installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.6 MB | Get a Start menu shortcut and uninstaller. |
+| [Full installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.60 GB | Include local Whisper for CPU and NVIDIA. |
+| [Whisper CPU add-on](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369.5 MB | Add offline translation to Portable or Lite. |
 
-## Features
+[SHA-256 checksums](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/SHA256SUMS.txt) · [Release notes](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)
 
-| Feature | How it works |
+Close V-Bridge completely before upgrading. For Portable, extract the new ZIP into a fresh folder. The optional VB-Cable driver is downloaded separately.
+
+## What you can do
+
+### Speak with T
+
+Hold **T** while speaking Vietnamese, then release it. Your meeting receives the English audio. Use the three switches to monitor the translation, record a turn or send your original voice. Check the active voice in the top bar.
+
+![Push-to-talk translation in dark mode](assets/speak-575.gif)
+
+### Follow the conversation
+
+Open **Two-way translation**, select an English source, then choose captions or one of seven Vietnamese voices. Click **Start listening**. Keep using **T** while listening. The two directions have separate voice choices.
+
+- To use one headset, select the **◉ meeting app** as your source on Windows build 20348 or newer. Refresh the source list after restarting the meeting app.
+- With device capture, choose a different output for translated audio to avoid feedback.
+- Keep names and terms consistent with QA, development and business presets or a saved glossary.
+- Open floating captions to follow replies above another window. **Stop listening** ends the session. Hiding captions keeps it running.
+
+| English · light | Vietnamese · dark |
 | --- | --- |
-| Live Vietnamese-to-English audio | Stream translated English to your meeting through the configured virtual microphone. |
-| Only your voice near the mic | Colleagues talking around you are not translated. Pick where you meet from (Quiet, Office or Noisy), or fine-tune a five-step slider. V-Bridge also turns on Windows noise suppression and voice focus when your microphone offers them. |
-| Two translation modes | Translate continuously while speaking or wait until the end of your turn. |
-| Hold or toggle to speak | Hold **T** or press it to start and stop. With Gemini, the remaining English finishes after you release **T**, and a new turn plays as soon as the previous one has finished speaking. |
-| Live text and local playback | Follow the Vietnamese transcript and English translation as new words fade in. The caption stays steady during long turns. See your microphone level while recording, and optionally listen to the English on your own headphones. |
-| Floating bar for meetings | Keep a small always-on-top bar over your meeting app with the live Vietnamese and English and a microphone button that works like **T**. |
-| Light and dark themes, two languages | Follow the Windows theme or choose light or dark, and use the interface in English or Vietnamese. |
-| English voice selection | Let Gemini approximate your speaking style, use "My voice" to keep the preset voice closest to your pitch, or browse, filter, and preview preset voices before applying one. Experimental: a Google replicated voice (paid Gemini plan) or a Ling cloned voice that sounds like you. |
-| Glossary and words to recognize | Add Vietnamese–English term pairs, choose a context and tone, and list names, products, or abbreviations Gemini should hear correctly. |
-| Optional recording | Save the Vietnamese from your microphone and the English that was played for each turn. Recording is off by default. |
-| Translation history | Search past turns with or without Vietnamese accents, filter by day or type, page through 5, 10, or 20 turns, and copy or replay any turn. History stays on your PC and is deleted after 30 days. |
-| Runs in the background | Start V-Bridge with Windows, keep it in the system tray when you close the window, and check for new versions from the "Settings" tab. |
-| Other translation services | Choose Ling or OpenRouter instead of Gemini, each with its own API key. |
-| Optional offline translation | Add the Whisper CPU package to translate on your Windows PC without a Gemini API key. Whisper runs only while it is the selected service. |
+| ![English two-way controls](assets/two-way-575-light.png) | ![Vietnamese two-way controls](assets/two-way-575.png) |
 
-| Light theme | Dark theme |
+### Keep the meeting in view
+
+The floating bar shows microphone status, the talk button and a separate original-voice switch. Expand it to return to the main window.
+
+![Floating bar demonstration](assets/bar-575.gif)
+
+| Vietnamese · light | English · dark |
 | --- | --- |
-| <img src="assets/live-translation.png" alt="The Translate tab with the recognized Vietnamese in small text, the English translation in large text, and the button that opens the meeting bar, in the light theme"> | <img src="assets/live-translation-dark.png" alt="The Translate tab with the recognized Vietnamese in small text, the English translation in large text, and the button that opens the meeting bar, in the dark theme"> |
-| <img src="assets/history.png" alt="The History tab with search, filters, a folded long turn, and replay buttons, in the light theme"> | <img src="assets/history-dark.png" alt="The History tab with search, filters, a folded long turn, and replay buttons, in the dark theme"> |
-| <img src="assets/service-and-voice.png" alt="The Service and voice tab with Gemini selected, a saved API key, and English voice controls, in the light theme"> | <img src="assets/service-and-voice-dark.png" alt="The Service and voice tab with Gemini selected, a saved API key, and English voice controls, in the dark theme"> |
-| <img src="assets/settings.png" alt="The Settings tab with the app language, the light or dark theme, and start with Windows, in the light theme"> | <img src="assets/settings-dark.png" alt="The Settings tab with the app language, the light or dark theme, and start with Windows, in the dark theme"> |
+| ![Translate in Vietnamese](assets/speak-575-light.png) | ![Translate in English](assets/speak-575.png) |
 
-The screenshots show the Translate, History, Service and voice, and Settings tabs of v5.2.0 in the light and dark themes. The app interface is in Vietnamese, and the history shows sample turns.
+### Voice and performance
+
+Gemini Live needs an API key and internet access. Other service options include Ling and OpenRouter. Optional voice engines include VieNeu and F5-TTS. F5-TTS needs a compatible NVIDIA GPU and additional downloads. Use voice samples only with consent.
+
+Version 5.7.5 prepares incoming connections, adapts the playback buffer and keeps captions in fixed areas. Response time depends on the network, speech and provider. The Windows host uses software rendering to reduce NVIDIA Overlay prompts while keeping WebGL animation and GPU compute available.
+
+## Tiếng Việt
+
+1. Tải **Portable**, giải nén toàn bộ rồi mở `MeetingVoiceBridge-v5.exe`. Chọn giao diện tiếng Việt.
+2. Vào **Thiết bị** để chọn mic và đường âm thanh ảo. Trong ứng dụng họp, chọn **CABLE Output** làm micro nếu bạn dùng VB-Cable.
+3. Nhập khóa Gemini ở **Dịch vụ và giọng**. Giữ **T** để nói tiếng Việt và gửi bản dịch tiếng Anh vào cuộc họp.
+4. Vào **Dịch hai chiều**, chọn ứng dụng họp có dấu ◉, chọn tai nghe hoặc chỉ phụ đề rồi bấm **Bắt đầu nghe**. Bấm **Dừng nghe** khi xong.
+
+Xin phép trước khi chia sẻ âm thanh. Gemini có thể tính phí. Nguồn ứng dụng có thể gồm nhiều tab. Nguồn thiết bị gồm tất cả âm thanh trên thiết bị đó. Nếu muốn dịch Việt sang Anh ngoại tuyến, dùng bản Full hoặc cài thêm Whisper CPU.
 
 ## Set up your first call
 
@@ -52,7 +78,7 @@ The screenshots show the Translate, History, Service and voice, and Settings tab
 
 ## Use Whisper offline
 
-The full installer already includes Whisper. If you installed Lite:
+The full installer already includes Whisper. For Lite or Portable:
 
 1. Close V-Bridge and extract the Whisper CPU ZIP into the folder containing the V-Bridge executable. The default install folder is `%LOCALAPPDATA%\Programs\Meeting Voice Bridge`.
 2. Check that the extracted `whisper` folder is next to the executable.
@@ -62,98 +88,18 @@ The full installer already includes Whisper. If you installed Lite:
 
 Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meeting Voice Bridge VI-EN`, and your Gemini API key is stored there encrypted for your Windows account. History text and recordings are deleted after 30 days. You can stop saving history text in "Settings", delete all history from the "History" tab, and leave recording off. With Gemini, your microphone audio is sent to Google for translation.
 
+
+With Gemini listening, English audio and configured context may be sent to Google. App capture can include other tabs and child processes. Device capture includes notifications and other applications. Get permission before sharing audio. Check your recording and history settings before joining a call.
+
 ## How it works
 
-### Built with
-
-| Part | Language and technology |
-| --- | --- |
-| App and interface | **C#** on **.NET 10**, WPF with the interface written in code (no XAML), and no third-party NuGet packages |
-| Audio capture and playback | Windows **Core Audio (WASAPI)** and MMDevice called from C# through COM interop, with audio threads raised through MMCSS |
-| Live translation | **Gemini Live** translate model over a WebSocket, sending and receiving raw 16-bit PCM |
-| Offline translation | **whisper.cpp** (`whisper-server.exe`, C/C++) on CPU or NVIDIA CUDA, with Whisper and PhoWhisper models, running only on `127.0.0.1` |
-| Offline English voice | Windows speech synthesis (WinRT `SpeechSynthesizer`) |
-| Virtual microphone | VB-Cable or Steam Streaming Microphone |
-| Installer | **Inno Setup** (Pascal script) |
-| Build and test scripts | **Bash** and **Python** |
-
-### Audio flow with Gemini (live)
-
-```mermaid
-flowchart LR
-    subgraph IN["1 · Input: your Vietnamese"]
-        direction TB
-        a1["Physical microphone"] --> a2["WASAPI capture<br/>16 kHz · mono · 16-bit"]
-        a2 --> g1["Near-mic gate<br/>mute distant voices"]
-        g1 --> a3["Wait for speech<br/>keep 160 ms before it"]
-        a3 --> a4["Stream 25 ms chunks"]
-        a4 --> a5["Release T<br/>send silence, end stream"]
-    end
-    G(["Gemini Live<br/>WebSocket"])
-    subgraph OUT["2 · Output: English voice"]
-        direction TB
-        b1["English audio 24 kHz<br/>and live captions"] --> b2["Resample if needed"]
-        b2 --> b3["Drop trailing silence"]
-        b3 --> b4["WASAPI playback<br/>160 ms opening buffer"]
-        b4 --> b5["Virtual microphone<br/>VB-Cable or Steam"]
-        b5 --> b6["Meeting app<br/>Meet · Teams · Zoom"]
-    end
-    IN --> G --> OUT
-
-    classDef inp fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    classDef out fill:#dcfce7,stroke:#22c55e,color:#14532d
-    classDef ai fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    class a1,a2,g1,a3,a4,a5 inp
-    class b1,b2,b3,b4,b5,b6 out
-    class G ai
-    style IN fill:transparent,stroke:#3b82f6,stroke-dasharray:4 3
-    style OUT fill:transparent,stroke:#22c55e,stroke-dasharray:4 3
-```
-
-1. **Capture:** V-Bridge opens your microphone in WASAPI shared mode and asks Windows to convert it to 16 kHz mono 16-bit PCM, the format Gemini expects.
-2. **Keep only your voice:** with "Only voices near the mic" on, Windows noise suppression and voice focus run on the microphone when it offers them. A loudness gate then learns how loud you are and replaces quieter sound, such as people talking a few metres away, with silence. The audio keeps its length, so timing stays correct.
-3. **Detect speech:** nothing is uploaded until speech starts (three 10 ms frames in a row above the level threshold). The 160 ms before that point is kept, so the first syllable is not cut.
-4. **Stream:** the opening is sent in one message, then the rest in 25 ms chunks while you hold **T**.
-5. **End the turn:** when you release **T**, V-Bridge sends enough silence for Gemini to finish the last words, then ends the audio stream. The session closes after 6 seconds without new English.
-6. **Receive:** Gemini returns English speech as 24 kHz PCM together with the Vietnamese and English text. Audio at any other rate is resampled with a band-limited (windowed sinc) filter so it plays at the right speed.
-7. **Play:** a silence gate keeps the natural pauses between phrases but drops the silence after the turn, so the next turn can play sooner. A 160 ms opening buffer prevents a clipped first syllable. Playback goes to the virtual microphone, which your meeting app uses as its microphone, and optionally to your headphones too.
-8. **Next turn:** a new turn starts playing once the previous English has finished.
-
-### Audio flow with Whisper (offline)
-
-```mermaid
-flowchart LR
-    subgraph IN["1 · Input: your Vietnamese"]
-        direction TB
-        a1["Physical microphone"] --> a2["WASAPI capture<br/>16 kHz · mono · 16-bit"]
-        a2 --> g1["Near-mic gate"]
-        g1 --> a3["Split into phrases<br/>at 0.54 s pauses"]
-        a3 --> a4["Level the volume"]
-    end
-    W(["whisper-server<br/>on your PC"])
-    subgraph OUT["2 · Output: English voice"]
-        direction TB
-        b1["English text"] --> b2["Apply glossary"]
-        b2 --> b3["Windows English voice"]
-        b3 --> b4["Virtual microphone"]
-        b4 --> b5["Meeting app"]
-    end
-    IN --> W --> OUT
-
-    classDef inp fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    classDef out fill:#dcfce7,stroke:#22c55e,color:#14532d
-    classDef ai fill:#fef3c7,stroke:#f59e0b,color:#78350f
-    class a1,a2,g1,a3,a4 inp
-    class b1,b2,b3,b4,b5 out
-    class W ai
-    style IN fill:transparent,stroke:#3b82f6,stroke-dasharray:4 3
-    style OUT fill:transparent,stroke:#22c55e,stroke-dasharray:4 3
-```
-
-In offline mode nothing leaves your PC. V-Bridge splits your speech into phrases at short pauses, levels the volume, and sends each phrase to a local Whisper server, which translates it to English. The English is read aloud with a Windows voice and played into the virtual microphone.
+- **Speak** — microphone → V-Bridge → English audio → virtual microphone → meeting.
+- **Listen** — meeting app or playback device → Gemini → Vietnamese captions or headphones.
+- **Offline** — local Whisper and Windows speech support Vietnamese-to-English turns. Two-way listening requires Gemini.
 
 ## What's new
 
+- **[v5.7.5](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)** — Two-way translation, per-app listening, floating captions, project glossaries, new voice controls and improved layout at high display scaling.
 - **[v5.3.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.3.0)**
   - **Only your voice near the mic:** colleagues talking around you are no longer translated. Pick Quiet, Office or Noisy, or fine-tune the level, and Windows noise reduction turns on when your microphone has it.
   - **Voices:** "My voice" keeps the preset voice closest to your pitch, plus an experimental Google replicated voice and Ling cloned voice.
