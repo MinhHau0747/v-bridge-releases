@@ -2,7 +2,7 @@
 
 **Speak Vietnamese. Hear replies in Vietnamese.** V-Bridge sends your English translation to a virtual microphone and translates the other side of the call into Vietnamese captions or speech. Use it with Google Meet, Teams, Zoom or another Windows app that accepts a virtual microphone.
 
-**[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
+**[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
 
 ![Two-way conversation in V-Bridge](assets/two-way-575.gif)
 
