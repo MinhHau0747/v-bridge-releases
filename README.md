@@ -118,12 +118,6 @@ Your settings, history, and recordings stay on your PC in `%LOCALAPPDATA%\Meetin
 
 With Gemini listening, English audio and configured context may be sent to Google. App capture can include other tabs and child processes. Device capture includes notifications and other applications. Get permission before sharing audio. Check your recording and history settings before joining a call.
 
-## Languages
-
-![C# 84.27%, HTML 8.26%, Python 3.84%, Inno Setup 2.38%, JavaScript 0.87%, Shell 0.38%](assets/languages.png)
-
-GitHub Linguist breakdown by file size for the private V-Bridge 5.7.6 source repository. This public repository hosts downloads and documentation.
-
 ## How it works
 
 - **Speak** — microphone → V-Bridge → English audio → virtual microphone → meeting.
