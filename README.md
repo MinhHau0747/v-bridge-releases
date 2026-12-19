@@ -4,7 +4,7 @@
 
 **[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
 
-![Get started with V-Bridge in three steps — connect a service, select a microphone and try translating](assets/get-started-575.gif)
+![Get started with V-Bridge in three steps — connect a service, select a microphone and try translating](assets/get-started-575-dark.gif)
 
 *Screenshots and animations use sample conversations rendered with the 5.7.5 interface. The timing is illustrative.*
 
