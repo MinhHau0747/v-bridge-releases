@@ -1,5 +1,7 @@
 # V-Bridge changelog
 
+- **[v5.7.6](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.6)** — Dark theme on first launch, optional animations, automatic memory savings when minimized and new release packaging checks.
+
 - **[v5.7.5](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)** — Two-way translation, per-app listening, floating captions, project glossaries, new voice controls and improved layout at high display scaling.
 - **[v5.3.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.3.0)**
   - **Only your voice near the mic:** colleagues talking around you are no longer translated. Pick Quiet, Office or Noisy, or fine-tune the level, and Windows noise reduction turns on when your microphone has it.

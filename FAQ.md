@@ -22,7 +22,7 @@ The default close action keeps V-Bridge in the system tray. Right-click its tray
 
 ### How do I verify a download?
 
-Download [SHA256SUMS.txt](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/SHA256SUMS.txt) for v5.7.5. In PowerShell, open the download folder and run this example for Lite. Substitute the exact filename for other packages.
+Download [SHA256SUMS.txt](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/SHA256SUMS.txt) for v5.7.6. In PowerShell, open the download folder and run this example for Lite. Substitute the exact filename for other packages.
 
 ```powershell
 Get-FileHash .\MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe -Algorithm SHA256

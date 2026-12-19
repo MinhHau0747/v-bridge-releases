@@ -1,4 +1,4 @@
-# Privacy in V-Bridge 5.7.5 for Windows
+# Privacy in V-Bridge 5.7.6 for Windows
 
 Before a call, check the translation service, listening source, recording switch and history setting. Ask participants before sharing their audio. Use a voice sample only with the speaker’s permission.
 

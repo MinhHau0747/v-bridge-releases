@@ -1,6 +1,6 @@
-<h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge 5.7.5</h1>
+<h1><img src="assets/v-bridge-icon.png" alt="" width="40" height="40" valign="middle"> V-Bridge 5.7.6</h1>
 
-[![Version 5.7.5](https://img.shields.io/badge/version-5.7.5-7655ce)](CHANGELOG.md)
+[![Version 5.7.6](https://img.shields.io/badge/version-5.7.6-7655ce)](CHANGELOG.md)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#downloads-for-windows-x64)
 [![Free to use](https://img.shields.io/badge/free_to_use-238636)](LICENSE.md)
 [![Proprietary](https://img.shields.io/badge/proprietary-995411)](LICENSE.md)
@@ -8,11 +8,11 @@
 
 **Speak Vietnamese. Hear replies in Vietnamese.** V-Bridge sends your English translation to a virtual microphone and translates the other side of the call into Vietnamese captions or speech. Use it with Google Meet, Teams, Zoom or another Windows app that accepts a virtual microphone.
 
-**[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
+**[Download Portable](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/V-Bridge-5.7.6-Portable-win-x64.zip)** · [Watch the 27-second introduction](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.7.5-Overview.mp4) · [Setup](#set-up-your-first-call) · [Tiếng Việt](#tiếng-việt)
 
 ![Get started with V-Bridge in three steps — connect a service, select a microphone and try translating](assets/get-started-575-dark.gif)
 
-*Screenshots and animations use sample conversations rendered with the 5.7.5 interface. The timing is illustrative.*
+*The overview and animations show v5.7.5. The history examples below use fictional conversations in v5.7.6.*
 
 [FAQ](FAQ.md) · [Privacy](PRIVACY.md) · [License](LICENSE.md) · [Changelog](CHANGELOG.md) · [Report a bug](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -20,12 +20,12 @@
 
 | Download | Size | Choose this if you want to… |
 | --- | ---: | --- |
-| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/V-Bridge-5.7.5-Portable-win-x64.zip) | 76.6 MB | Extract and run without installing. |
-| [Lite installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 77.6 MB | Get a Start menu shortcut and uninstaller. |
-| [Full installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.60 GB | Include local Whisper for CPU and NVIDIA. |
-| [Whisper CPU add-on](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369.5 MB | Add offline translation to Portable or Lite. |
+| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/V-Bridge-5.7.6-Portable-win-x64.zip) | 78.7 MB | Extract and run without installing. |
+| [Lite installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 67.6 MB | Get a Start menu shortcut and uninstaller. |
+| [Full installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.59 GB | Include local Whisper for CPU and NVIDIA. |
+| [Whisper CPU add-on](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369.5 MB | Add offline translation to Portable or Lite. |
 
-[SHA-256 checksums](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.5/SHA256SUMS.txt) · [Release notes](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)
+[SHA-256 checksums](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/SHA256SUMS.txt) · [Release notes](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.6)
 
 Close V-Bridge completely before upgrading. For Portable, extract the new ZIP into a fresh folder. The optional VB-Cable driver is downloaded separately.
 
@@ -66,9 +66,21 @@ The floating bar shows microphone status, the talk button and a separate origina
 
 Gemini Live needs an API key and internet access. Other service options include Ling and OpenRouter. Optional voice engines include VieNeu and F5-TTS. F5-TTS needs a compatible NVIDIA GPU and additional downloads. Use voice samples only with consent.
 
-Version 5.7.5 prepares incoming connections, adapts the playback buffer and keeps captions in fixed areas. Response time depends on the network, speech and provider. The Windows host uses software rendering to reduce NVIDIA Overlay prompts while keeping WebGL animation and GPU compute available.
+V-Bridge prepares incoming connections, adapts the playback buffer and keeps captions in fixed areas. Response time depends on the network, speech and provider. The Windows host uses software rendering to reduce NVIDIA Overlay prompts while keeping WebGL animation and GPU compute available.
+
+### Memory and appearance
+
+New installations start in dark mode. Your saved theme is kept when you upgrade. In **Settings**, you can turn off animations or change how long V-Bridge waits before releasing the main interface while minimized or in the tray. Choose 30 seconds, 1 minute (default) or 5 minutes. Restoring the window reloads the interface.
+
+### History
+
+| Dark | Light |
+| --- | --- |
+| ![History with sample translations in dark mode](assets/history-dark.png) | ![History with sample translations in light mode](assets/history.png) |
 
 ## Tiếng Việt
+
+Bản 5.7.6 dùng nền tối khi cài mới và giữ lựa chọn giao diện đã lưu khi cập nhật. Trong **Thiết lập**, bạn có thể tắt hiệu ứng và chọn thời gian tiết kiệm RAM khi chạy nền (30 giây, 1 phút hoặc 5 phút).
 
 1. Tải **Portable**, giải nén toàn bộ rồi mở `MeetingVoiceBridge-v5.exe`. Chọn giao diện tiếng Việt.
 2. Vào **Thiết bị** để chọn mic và đường âm thanh ảo. Trong ứng dụng họp, chọn **CABLE Output** làm micro nếu bạn dùng VB-Cable.
@@ -109,7 +121,7 @@ With Gemini listening, English audio and configured context may be sent to Googl
 
 ## What's new
 
-- **[v5.7.5](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)** — Two-way translation, per-app listening, floating captions, project glossaries, new voice controls and improved layout at high display scaling.
+- **[v5.7.6](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.6)** — Dark theme on first launch, optional animations, automatic memory savings when minimized and new release packaging checks.
 
 [Read the full changelog](CHANGELOG.md)
 
