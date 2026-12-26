@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict'
+import { pathToFileURL } from 'node:url'
+import { readFileSync } from 'node:fs'
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const root = process.argv[2] || pathToFileURL('site/index.html').href
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM || undefined})
+try {
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    const page = await browser.newPage({
+      viewport: {width, height: width > 800 ? 920 : 844},
+      reducedMotion: width < 800 ? 'reduce' : 'no-preference'
+    })
+    const errors = []
+    page.on('pageerror', e => errors.push(e.message))
+    page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
+    page.on('request', r => { if (!r.url().startsWith(new URL('.', root).href)) errors.push(r.url()) })
+    page.setDefaultTimeout(4500)
+    await page.goto(root)
+    const $ = s => page.locator(s)
+    const layout = async () => {
+      await page.evaluate(() => document.fonts.ready)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href)), [])
+    }
+    await layout()
+    assert.equal(await $('.github.ico').last().evaluate(icon => getComputedStyle(icon).paddingLeft), '0px')
+    if (width < 800) assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
+    assert.equal(await $('html').getAttribute('lang'), 'vi')
+    assert.match(await $('h1').innerText(), /tiếng Anh/)
+    assert.equal(await $('#target').getAttribute('lang'), 'en')
+    const links = await page.evaluate(() => [...new Set([...document.links].map(a => a.href).filter(h => h.includes('/releases/download/')))].sort())
+    assert.deepEqual(links, [...new Set(readFileSync('README.md','utf8').match(/https:\/\/github\.com\/[^)\s"]+\/releases\/download\/[^)\s"]+/g))].sort())
+    if (process.env.PREVIEW) await page.screenshot({path:'.git/vi-'+width+'.png'})
+    await $('#de').click()
+    assert.match(await $('h1').innerText(), /tiếng Đức/)
+    assert.match(await $('#target').innerText(), /Bericht/)
+    await $('#listen').click()
+    assert.match(await $('#note').innerText(), /giọng|thiết bị/)
+    await $('#swap').click()
+    assert.equal(await $('#target').getAttribute('lang'), 'vi')
+    await $('#swap').click()
+    await page.keyboard.down('t')
+    assert.ok(await $('#demo.active').count())
+    await page.keyboard.up('t')
+    assert.equal(await $('#demo.active').count(), 0)
+    assert.doesNotMatch(await $('#target').innerText(), /Bericht/)
+    await $('#lang').click()
+    assert.equal(await $('html').getAttribute('lang'), 'en')
+    assert.match(await $('h1').innerText(), /German/)
+    await layout()
+    await $('#en').click()
+    assert.match(await $('h1').innerText(), /English/)
+    if (width < 900) {
+      await $('#menu').click()
+      assert.ok(await $('nav').isVisible())
+    }
+    await $('nav a[href="#guide"]').click()
+    for (const button of await $('#steps button').all()) {
+      await button.click()
+      assert.equal(await button.getAttribute('aria-pressed'), 'true')
+      await $('#shot').evaluate(img => img.decode())
+      assert.ok(await $('#caption').innerText())
+    }
+    await $('#zoom').click()
+    assert.ok(await $('dialog').isVisible())
+    await page.keyboard.press('Escape')
+    await $('summary').first().click()
+    assert.ok(await $('details[open] p').first().isVisible())
+    await layout()
+    assert.deepEqual(errors, [])
+    console.log(width, 'VI/EN, German, both directions, T, guide, FAQ, release links and layout OK')
+    await page.close()
+  }
+} finally { await browser.close() }
