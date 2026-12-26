@@ -7,8 +7,14 @@
 - [x] Confirm v5.8.0 packages, privacy notes, screenshot versions and license boundaries. Use only the public release repository.
 - [x] Check the page with Playwright. Include both interface languages, VI ↔ EN and VI ↔ DE, push-to-talk simulation, the guide and download URLs.
 - [x] Build a light, bilingual page using the icon palette, a glass waveform and sample conversations. Use a device voice where available. Request no microphone access.
-- [ ] Publish only the contents of `site/` to `gh-pages`. Check public HTTPS, file integrity and release links.
-- [ ] Link the verified site from the README and repository homepage. Preserve release tags and Windows packages.
+- [x] Publish only the contents of `site/` to `gh-pages`. Check public HTTPS, file integrity and release links.
+- [x] Link the verified site from the README and repository homepage. Preserve release tags and Windows packages.
+
+## Verification
+
+The [Pages deployment](https://github.com/MinhHau0747/v-bridge-releases/actions/runs/51986603899) succeeded at `712ab53`. The HTTPS site returned HTTP 200. Ten public files matched their Git blobs. Both language interfaces passed browser checks at widths of 320, 390, 768, 1024 and 1440 pixels. Playback depends on installed voices. Browser automation checks the playback control and fallback, not the sound quality.
+
+All five v5.8.0 asset URLs returned HTTP 200 with the expected sizes. The four package digests provided by GitHub matched the published checksum file. The Windows binaries were not executed or modified.
 
 ## Maintenance
 
