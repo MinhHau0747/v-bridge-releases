@@ -6,7 +6,7 @@ Choose **Portable** to extract and run, **Lite** for a Start menu shortcut and u
 
 ### Is V-Bridge free? Do I need a key?
 
-The [EULA](EULA-Bridge.txt) permits free personal and work use. Cloud services can charge separately. Two-way listening requires internet access and a Gemini API key. Vietnamese-to-English translation with [local Whisper](README.md#use-whisper-offline) and Windows speech can run offline.
+The [EULA](EULA-Bridge.txt) permits free personal and work use. Cloud services can charge separately. Gemini Live listening needs a Gemini API key. Eco listening uses local Whisper CPU and online text translation. Outgoing Gemini Eco uses a Gemini API key. Vietnamese-to-English translation with [local Whisper](README.md#use-whisper-offline) and Windows speech can run offline.
 
 ### Why can I hear the translation but nobody in the meeting can?
 
@@ -22,7 +22,7 @@ The default close action keeps V-Bridge in the system tray. Right-click its tray
 
 ### How do I verify a download?
 
-Download [SHA256SUMS.txt](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.7.6/SHA256SUMS.txt) for v5.7.6. In PowerShell, open the download folder and run this example for Lite. Substitute the exact filename for other packages.
+Download [SHA256SUMS.txt](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/SHA256SUMS.txt) for v5.8.0. In PowerShell, open the download folder and run this example for Lite. Substitute the exact filename for other packages.
 
 ```powershell
 Get-FileHash .\MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe -Algorithm SHA256

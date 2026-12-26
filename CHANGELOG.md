@@ -1,5 +1,7 @@
 # V-Bridge changelog
 
+- **[v5.8.0](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0)** — Four-step setup, English or German as the partner language, Eco translation, outgoing word highlighting, five VieNeu modes and updated audio and caption controls.
+
 - **[v5.7.6](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.6)** — Dark theme on first launch, optional animations, automatic memory savings when minimized and new release packaging checks.
 
 - **[v5.7.5](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.7.5)** — Two-way translation, per-app listening, floating captions, project glossaries, new voice controls and improved layout at high display scaling.
