@@ -2,6 +2,8 @@
 
 [Website](https://minhhau0747.github.io/v-bridge-releases/) · [Release notes](../CHANGELOG.md)
 
+[Conversation demo and playback checks](pages-dialogue.md)
+
 ## Launch checklist
 
 - [x] Confirm v5.8.0 packages, privacy notes, screenshot versions and license boundaries. Use only the public release repository.

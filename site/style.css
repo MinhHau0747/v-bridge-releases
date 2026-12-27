@@ -264,6 +264,39 @@ footer .brand { margin-right:auto }
   .workspace { min-height:270px }
   .apps { padding-block:25px }
 }
+/* Anchor the original line so a wrapped translation cannot shift it. */
+.pair { margin:clamp(24px,4vw,60px) 0 auto }
+.transcript { min-width:0 }
+.pair p { min-width:0; overflow-wrap:anywhere }
+.studio { box-shadow:0 18px 60px #05041270,0 0 48px #8f47fa2e,inset 0 1px 1px #f7d4ff17 }
+.playback { position:relative; display:flex; align-items:center; gap:12px; margin:12px auto 0; width:min(95%,480px); color:#eae4fc; font-size:13px; font-weight:500 }
+.playback button { min-height:38px; padding:0 7px; gap:6px }
+#autoplay { justify-content:flex-start; min-width:105px }
+#replay { min-width:38px }
+#counter { font-variant-numeric:tabular-nums; color:#d1c8ee; white-space:nowrap }
+#segments { display:flex; gap:5px; flex:1 }
+#segments i { flex:1; border-radius:8px; height:4px; background:#d2c3fc3d }
+#segments .done { background:#aca2d8 }
+#segments .current { background:#b99cff; box-shadow:0 0 9px #ad86ff80 }
+.incoming #segments .current,.incoming .state i { background:#7af0d0; box-shadow:0 0 9px #87efd970 }
+.incoming #to { color:#93f4dc }
+#read[aria-pressed=true] { color:#93f4dc; background:#72dfc216 }
+#read[aria-pressed=true] .off,#read[aria-pressed=false] .on,.paused .pause-icon,#demo:not(.paused) .play-icon { display:none }
+#demo .notice { margin-top:0; color:#cfc7e5 }
+#demo:not(.paused)[data-phase=source] #meter i { animation-duration:.35s }
+#demo.incoming:not(.paused)[data-phase=source] #meter i { background:linear-gradient(#96ffec,#3cbdcc) }
+#demo[data-phase=translating] #target { color:#d0baff; letter-spacing:4px; animation:thinking .45s ease-in-out alternate infinite }
+#source span,#target span { animation:reveal .18s both }
+#demo[data-running=false] :is(.pair span, #target, .flare),#demo[data-running=false]:not(.speaking):not(.active) #meter i { animation-play-state:paused }
+@keyframes reveal { from { opacity:0 } to { opacity:1 } }
+@keyframes thinking { to { opacity:.4 } }
+@media(max-width:580px){
+  .playback { gap:8px; font-size:12px; margin-top:8px }
+  #autoplay { min-width:93px; padding:0 2px }
+  #segments { gap:3px }
+  .workspace { min-height:233px }
+  .transcript { padding-bottom:0 }
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; scroll-behavior:auto; transition:none!important }
 }
