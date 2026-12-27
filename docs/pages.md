@@ -24,7 +24,11 @@ All five v5.8.0 asset URLs returned HTTP 200 with the expected sizes. The four p
 - [x] Replace the three light screenshots with existing public dark equivalents.
 - [x] Match the desktop reference with a plum backdrop, upper-right light arc, paired translation lines and a push-to-talk waveform. Retire the centered ring prototype before publishing.
 - [x] Frame the demo with a teal and purple aurora over a night landscape. Keep the text area dim and respect reduced motion.
-- [ ] Verify the demo in both languages, reduced motion, small screens, guide, packages and sharing preview. Publish and check the live page.
+- [x] Verify the demo in both languages, reduced motion, small screens, guide, packages and sharing preview. Publish and check the live page.
+
+The [aurora deployment](https://github.com/MinhHau0747/v-bridge-releases/commit/dfdee63d007ce3b4cb80ec5fea3535602eaf3481) passed the public Chromium checks at all five viewport widths. Eleven public assets matched Git. The follow-up mobile adjustment fades the arc earlier to keep it clear of the Vietnamese text at 320 px.
+
+### Updating the website
 
 From this public repository, use Node.js and Playwright with Chromium installed. Run `node scripts/check-pages.mjs` locally or pass the live URL as the first argument. Set `CHROMIUM` to override the executable path. For each new version, update release URLs, sizes and screenshot labels in `site/index.html` and `site/app.js` together with the README.
 
