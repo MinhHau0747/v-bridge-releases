@@ -22,7 +22,8 @@ All five v5.8.0 asset URLs returned HTTP 200 with the expected sizes. The four p
 
 - [x] Check the original light page against the new dark theme checks.
 - [x] Replace the three light screenshots with existing public dark equivalents.
-- [ ] Match the desktop reference with a plum backdrop, upper-right light arc, paired translation lines and a push-to-talk waveform. Retire the centered ring prototype before publishing.
+- [x] Match the desktop reference with a plum backdrop, upper-right light arc, paired translation lines and a push-to-talk waveform. Retire the centered ring prototype before publishing.
+- [x] Frame the demo with a teal and purple aurora over a night landscape. Keep the text area dim and respect reduced motion.
 - [ ] Verify the demo in both languages, reduced motion, small screens, guide, packages and sharing preview. Publish and check the live page.
 
 From this public repository, use Node.js and Playwright with Chromium installed. Run `node scripts/check-pages.mjs` locally or pass the live URL as the first argument. Set `CHROMIUM` to override the executable path. For each new version, update release URLs, sizes and screenshot labels in `site/index.html` and `site/app.js` together with the README.

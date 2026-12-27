@@ -23,6 +23,8 @@ try {
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href)), [])
     }
     await layout()
+    assert.equal(await $('#aurora').evaluate(sky => getComputedStyle(sky).animationName),
+      width < 800 ? 'none' : 'northern-lights')
     assert.equal(await $('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark')
     assert.equal(await $('#arc').evaluate(el => el.width > 0 && el.height > 0), true)
     assert.equal(await page.evaluate(() => ['body', 'article', '.studio'].every(selector => {
