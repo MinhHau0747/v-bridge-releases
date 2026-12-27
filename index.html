@@ -9,15 +9,16 @@
   <meta property="og:title" content="V-Bridge · Phiên dịch giọng nói hai chiều">
   <meta property="og:url" content="https://minhhau0747.github.io/v-bridge-releases/">
   <meta property="og:description" content="Dùng thử bản mô phỏng hội thoại Việt ↔ Anh, Việt ↔ Đức. Tải V-Bridge 5.8.0 cho Windows x64.">
-  <meta property="og:image" content="https://minhhau0747.github.io/v-bridge-releases/preview.png">
-  <meta name="theme-color" content="#fcfaf9">
+  <meta property="og:image" content="https://minhhau0747.github.io/v-bridge-releases/preview.png?v=2">
+  <meta name="theme-color" content="#090a16">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
 <div class="sky">
+  <canvas id="field" width="2560" height="1320" aria-hidden="true"></canvas>
   <header class="wrap">
     <a href="#top" class="brand"><img src="icon.png" width="42" height="42" alt="">V-Bridge</a>
     <nav id="nav">
@@ -46,12 +47,12 @@
     </div>
     <section id="demo" aria-label="Demo">
       <div class="studio">
-        <div class="light"></div>
-        <svg id="ribbons" viewBox="0 0 880 450" aria-hidden="true">
-          <defs><linearGradient id="wave"><stop stop-color="#ff9856" stop-opacity="0"/><stop offset=".21" stop-color="#ffa277"/><stop offset=".49" stop-color="#f671c6"/><stop offset=".78" stop-color="#9167ff"/><stop offset="1" stop-color="#8153ff" stop-opacity="0"/></linearGradient></defs>
-        </svg>
-        <div id="sculpture" aria-hidden="true"></div>
-        <span class="shine one"></span><span class="shine two"></span><span class="shine three"></span>
+        <div class="orbit" aria-hidden="true">
+          <canvas id="halo" width="1200" height="1200"></canvas>
+          <div class="core">
+            <div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
         <div class="bubble first">
           <div class="speaker"><span id="from" class="flag vi"></span><span id="fromLabel">Bạn nói</span><svg class="ico mic" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></div>
           <p id="source" lang="vi">Tôi sẽ gửi báo cáo vào chiều nay.</p>
