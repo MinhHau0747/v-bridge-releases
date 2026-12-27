@@ -223,7 +223,7 @@ footer .brand { margin-right:auto }
   .pair div { gap:7px }
   #arc { translate:5% -6% }
   .flare { margin-left:5%; margin-top:-5.6% }
-  #arc { mask-image:linear-gradient(to top,transparent 29%,black 58%) }
+  #arc { mask-image:linear-gradient(to bottom,black 31%,#0003 39%,transparent 44%) }
   .pair p { font-size:13px; margin-top:7px; max-width:86% }
   #target { font-size:16px; letter-spacing:-.4px }
   .pair b { min-width:24px; line-height:20px; font-size:11px }
