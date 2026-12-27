@@ -3,110 +3,230 @@ const root = document.documentElement
 const phrases = [...document.querySelectorAll('[data-en]')]
 phrases.forEach(node => { node.dataset.vi = node.textContent })
 const choose = (vi, en) => root.lang === 'vi' ? vi : en
-const samples = [
-  [
-    ['Tôi sẽ gửi báo cáo trước ba giờ chiều.', 'I’ll send the report by 3 PM.', 'Ich schicke den Bericht bis 15 Uhr.'],
-    ['Mình cùng xem lại bản thiết kế nhé.', 'Let’s review the design together.', 'Gehen wir den Entwurf gemeinsam durch.'],
-    ['Hẹn gặp lại vào sáng mai nhé!', 'See you tomorrow morning!', 'Bis morgen früh!']
-  ],
-  [
-    ['Bạn gửi cho tôi đường dẫn được không?', 'Could you send me the link?', 'Könnten Sie mir den Link schicken?'],
-    ['Anh có thể chia sẻ màn hình không?', 'Could you share your screen?', 'Können Sie Ihren Bildschirm teilen?'],
-    ['Cảm ơn bạn đã cập nhật!', 'Thanks for the update!', 'Danke für die Rückmeldung!']
-  ]
+// Alternating pairs keep the same meeting context in both language modes.
+const dialogue = [
+  ['Tôi sẽ gửi báo cáo trước ba giờ chiều.', 'I’ll send the report by 3 PM.', 'Ich schicke den Bericht bis 15 Uhr.'],
+  ['Bạn thêm số liệu tháng này được không?', 'Can you add this month’s figures?', 'Können Sie die aktuellen Monatszahlen ergänzen?'],
+  ['Được, tôi sẽ thêm vào trang đầu.', 'Sure, I’ll put them on the first page.', 'Ja, ich ergänze sie auf der ersten Seite.'],
+  ['Mình xem lại lúc bốn giờ nhé?', 'Shall we review it at four?', 'Besprechen wir ihn um 16 Uhr?'],
+  ['Được, tôi sẽ gửi lời mời họp.', 'Yes, I’ll send a meeting invite.', 'Ja, ich schicke eine Einladung.'],
+  ['Tuyệt, hẹn gặp bạn lúc bốn giờ!', 'Great, see you at four!', 'Prima, bis 16 Uhr!']
 ]
-let pair = 'en'
-let incoming = false
-let index = 0
-let playing
+const demo = byId('demo')
+const talk = byId('talk')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const synth = window.speechSynthesis
 const note = byId('note')
-function hint() {
-  byId('state').textContent = choose('Sẵn sàng','Ready')
-  note.textContent = choose('Mô phỏng bằng câu mẫu · Không thu âm', 'Sample conversation · No recording')
+const durations = {source:1900, translating:450, result:4050}
+let pair = 'en'
+let turn = 0
+let phase = reduced.matches ? 'result' : 'source'
+let remaining = durations[phase]
+let autoplay = !reduced.matches
+let inView = false
+let timer, deadline, playing
+let audio = false
+let manual = reduced.matches
+const incoming = () => turn % 2 === 1
+const running = () => autoplay && inView && !document.hidden
+
+function label(id, text) {
+  byId(id).title = text
+  byId(id).setAttribute('aria-label',text)
 }
-function stop() {
+function hint() {
+  note.textContent = choose('Mô phỏng · Không thu âm', 'Demo · No recording')
+}
+function controls() {
+  demo.dataset.running = String(running())
+  demo.dataset.turn = turn + 1
+  demo.dataset.phase = phase
+  demo.classList.toggle('incoming', incoming())
+  demo.classList.toggle('paused', !autoplay)
+  const action = autoplay ? choose('Tạm dừng','Pause') : choose('Phát tiếp','Play')
+  byId('autoplay').querySelector('span').textContent = action
+  label('autoplay',action)
+  label('replay',choose('Phát lại từ đầu','Restart demo'))
+  byId('read').setAttribute('aria-pressed',String(audio))
+  label('read',audio ? choose('Tắt giọng đọc','Mute translations') : choose('Bật giọng đọc bản dịch','Read translations aloud'))
+  byId('counter').textContent = (turn + 1) + ' / ' + dialogue.length
+  byId('segments').querySelectorAll('i').forEach((segment, i) => {
+    segment.className = i < turn ? 'done' : i === turn ? 'current' : ''
+  })
+  let status = incoming() ? choose('Alex đang nói','Alex is speaking') : choose('Bạn đang nói','You’re speaking')
+  if (phase === 'translating') status = choose('Đang dịch','Translating')
+  if (phase === 'result') status = incoming() ? choose('Bạn nghe','You hear') : choose('Alex nghe','Alex hears')
+  if (!autoplay && !manual) status = choose('Tạm dừng','Paused')
+  if (manual) status = choose('Chế độ thử','Try it yourself')
+  if (playing) status = choose('Đang đọc bản dịch','Reading translation')
+  if (demo.classList.contains('active')) status = choose('Đang nghe · Mô phỏng','Listening · Demo')
+  byId('state').textContent = status
+}
+function stopVoice() {
   if (playing) {
     playing = null
     synth.cancel()
   }
-  byId('demo').classList.remove('speaking')
+  demo.classList.remove('speaking')
 }
-function conversation() {
-  stop()
+function speak() {
+  const line = byId('target')
+  const voice = synth?.getVoices().find(v => v.localService && v.lang.split(/[-_]/)[0] === line.lang)
+  const unavailable = () => {
+    note.textContent = choose('Thiếu giọng đọc trên thiết bị', 'Device voice unavailable')
+    controls()
+  }
+  if (!voice || !window.SpeechSynthesisUtterance) return unavailable()
+  const speech = new SpeechSynthesisUtterance(line.textContent)
+  speech.lang = voice.lang
+  speech.voice = voice
+  playing = speech
+  demo.classList.add('speaking')
+  note.textContent = choose('Giọng mẫu trên thiết bị', 'Device voice')
+  controls()
+  speech.onend = speech.onerror = event => {
+    if (playing !== speech) return
+    playing = null
+    demo.classList.remove('speaking')
+    if (event.type === 'error') unavailable()
+    else { hint(); controls() }
+  }
+  synth.speak(speech)
+}
+synth?.getVoices()
+
+// One clock owns the demo. Store time left in this phase across pauses.
+function freeze() {
+  if (timer !== undefined) {
+    remaining = Math.max(0, deadline - performance.now())
+    clearTimeout(timer)
+    timer = undefined
+  }
+  stopVoice()
+}
+function schedule() {
+  controls()
+  if (!running() || timer !== undefined) return
+  deadline = performance.now() + remaining
+  timer = setTimeout(() => {
+    timer = undefined
+    if (phase === 'result') {
+      turn = (turn + 1) % dialogue.length
+      start('source')
+    } else start(phase === 'source' ? 'translating' : 'result')
+  }, remaining)
+}
+function words(id, text, time) {
+  const parts = text.split(' ')
+  byId(id).replaceChildren(...parts.map((part, i) => {
+    const word = document.createElement('span')
+    word.textContent = (i ? ' ' : '') + part
+    word.style.animationDelay = (i * time / parts.length) + 'ms'
+    return word
+  }))
+}
+function start(next) {
+  freeze()
+  phase = next
+  remaining = durations[phase]
   hint()
-  const from = incoming ? pair : 'vi'
-  const to = incoming ? 'vi' : pair
-  const sample = samples[Number(incoming)][index]
-  const text = lang => sample[{vi:0, en:1, de:2}[lang]]
+  const from = incoming() ? pair : 'vi'
+  const to = incoming() ? 'vi' : pair
+  const text = lang => dialogue[turn][{vi:0, en:1, de:2}[lang]]
   byId('from').textContent = from.toUpperCase()
   byId('to').textContent = to.toUpperCase()
   byId('direction').textContent = from.toUpperCase() + ' → ' + to.toUpperCase()
   byId('source').lang = from
   byId('target').lang = to
-  byId('source').textContent = text(from)
-  byId('target').textContent = text(to)
+  if (phase === 'source' && !reduced.matches) words('source',text(from),1600)
+  else byId('source').textContent = text(from)
+  if (phase === 'result') {
+    if (!autoplay || reduced.matches) byId('target').textContent = text(to)
+    else words('target',text(to),1050)
+  } else byId('target').textContent = '…'
+  schedule()
+  if (phase === 'result' && audio && running()) speak()
+}
+function pauseForManual() {
+  autoplay = false
+  manual = true
+  demo.classList.remove('active')
+  start('result')
+}
+function playback(reset) {
+  const restart = reset || manual
+  manual = false
+  autoplay = reset || !autoplay
+  demo.classList.remove('active')
+  freeze()
+  hint()
+  if (reset) turn = 0
+  if (restart) start('source')
+  else schedule()
+}
+byId('autoplay').onclick = () => playback(false)
+byId('replay').onclick = () => playback(true)
+dialogue.forEach(() => byId('segments').append(document.createElement('i')))
+function updateVisibility() {
+  if (!inView || document.hidden) {
+    freeze()
+    hint()
+    demo.classList.remove('active')
+  }
+  schedule()
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting && entry.intersectionRatio >= .25
+  updateVisibility()
+},{threshold:[0,.25]}).observe(demo)
+document.addEventListener('visibilitychange',updateVisibility)
+window.addEventListener('pagehide',freeze)
+window.addEventListener('pageshow',updateVisibility)
+reduced.addEventListener('change', () => { if (reduced.matches) pauseForManual() })
+
+function pairLabels() {
   byId('headline').textContent = pair === 'en' ? choose('Họ nghe tiếng Anh.', 'They hear English.') : choose('Họ nghe tiếng Đức.', 'They hear German.')
   for (const lang of ['en', 'de']) byId(lang).setAttribute('aria-pressed', pair === lang)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    byId('target').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}], 330)
-  }
 }
 for (const lang of ['en', 'de']) byId(lang).onclick = () => {
   pair = lang
-  conversation()
+  pairLabels()
+  start('result')
 }
 byId('swap').onclick = () => {
-  incoming = !incoming
-  conversation()
+  turn += incoming() ? -1 : 1
+  pauseForManual()
 }
 byId('listen').onclick = () => {
-  if (playing) { stop(); hint(); return }
-  const line = byId('target')
-  const voice = synth?.getVoices().find(v => v.localService && v.lang.split(/[-_]/)[0] === line.lang)
-  const unavailable = () => {
-    hint()
-    note.textContent = choose('Không có giọng đọc cục bộ phù hợp trên thiết bị này.', 'No matching local voice on this device.')
-  }
-  if (!voice) return unavailable()
-  const speech = new SpeechSynthesisUtterance(line.textContent)
-  byId('state').textContent = choose('Đang phát','Playing')
-  speech.lang = voice.lang
-  speech.voice = voice
-  playing = speech
-  byId('demo').classList.add('speaking')
-  note.textContent = choose('Đang phát giọng mẫu trên thiết bị', 'Playing a voice from this device')
-  speech.onend = speech.onerror = event => {
-    if (playing !== speech) return
-    playing = null
-    byId('demo').classList.remove('speaking')
-    if (event.type === 'error') unavailable()
-    else hint()
-  }
-  synth.speak(speech)
+  if (playing) { stopVoice(); hint(); controls(); return }
+  pauseForManual()
+  speak()
 }
-synth?.getVoices()
-window.addEventListener('pagehide', stop)
-
-const demo = byId('demo')
-const talk = byId('talk')
+byId('read').onclick = () => {
+  audio = !audio
+  stopVoice()
+  hint()
+  controls()
+  if (audio && phase === 'result') speak()
+}
 function press() {
-  stop()
+  if (demo.classList.contains('active')) return
+  pauseForManual()
   demo.classList.add('active')
-  byId('state').textContent = choose('Đang nghe · Mô phỏng', 'Listening · Demo')
-  note.textContent = choose('Thả để xem câu mẫu tiếp theo', 'Release for the next example')
+  controls()
+  note.textContent = choose('Thả để xem câu tiếp theo', 'Release for the next line')
 }
 function release() {
   if (!demo.classList.contains('active')) return
-  demo.classList.remove('active')
-  index = (index + 1) % samples[Number(incoming)].length
-  conversation()
+  turn = (turn + (incoming() ? 1 : 2)) % dialogue.length
+  pauseForManual()
 }
 function cancel() {
+  if (!demo.classList.contains('active')) return
   demo.classList.remove('active')
+  controls()
   hint()
 }
-byId('read').onclick = byId('listen').onclick
 byId('sample').onclick = () => { press(); release() }
 byId('history').onclick = () => {
   byId('steps').lastElementChild.click()
@@ -123,7 +243,7 @@ talk.onclick = e => { if (e.detail === 0) { press(); release() } }
 window.addEventListener('blur', cancel)
 window.addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || e.code !== 'KeyT' || document.querySelector('dialog').open) return
-  if (demo.getBoundingClientRect().bottom > 0) press()
+  if (inView) press()
 })
 window.addEventListener('keyup', e => { if (e.code === 'KeyT') release() })
 
@@ -172,7 +292,9 @@ function language(lang) {
     byId(id).title = label
     byId(id).setAttribute('aria-label',label)
   }
-  conversation()
+  pairLabels()
+  controls()
+  hint()
   guide()
 }
 const key = 'v-bridge.pages.language'
@@ -183,6 +305,7 @@ byId('lang').onclick = () => {
 let locale = 'vi'
 try { if (localStorage.getItem(key) === 'en') locale = 'en' } catch {}
 language(locale)
+start(phase)
 
 // A translucent arc in the upper right, matching the desktop talk view.
 function drawVoiceArt() {
