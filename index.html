@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#070c1b">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="app.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="app.js?v=7" defer></script>
 </head>
 <body id="top">
 <div class="sky">
@@ -27,6 +27,7 @@
     <a href="#top" class="brand"><svg class="wordmark" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 13v6M9.5 7v18M16 2v28M22.5 8v16M29 13v6"/></g></svg>V-Bridge</a>
     <nav id="nav">
       <a href="#demo"><span data-en="Demo">Trải nghiệm</span></a>
+      <a href="#whats-new"><span data-en="What’s new">Có gì mới?</span></a>
       <a href="#guide"><span data-en="Get started">Hướng dẫn</span></a>
       <a href="#download"><span data-en="Downloads">Tải xuống</span></a>
       <a href="#faq"><span data-en="FAQ">Hỏi đáp</span></a>
@@ -103,6 +104,24 @@
     <span class="other"><span data-en="and apps that accept a virtual mic">và các ứng dụng hỗ trợ mic ảo</span></span>
   </div>
 </div>
+<section id="whats-new" class="wrap block">
+  <div class="release-panel">
+    <div>
+      <div class="eyebrow">V-Bridge 5.8.0</div>
+      <h2 data-en="What’s new">Có gì mới?</h2>
+      <div class="release-links">
+        <a href="https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0"><span data-en="Release notes">Ghi chú phát hành</span><svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/CHANGELOG.md"><span data-en="Full changelog">Lịch sử phiên bản</span><svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <ul class="release-highlights">
+      <li><strong data-en="English or German">Tiếng Anh hoặc tiếng Đức</strong><span data-en="Choose the other language for a two-way conversation in Vietnamese.">Chọn ngôn ngữ để trò chuyện hai chiều với tiếng Việt.</span></li>
+      <li><a href="#modes">Eco</a><span data-en="Recognize meeting speech on your PC with Whisper CPU, then translate the text online.">Nhận dạng lời nói trong cuộc họp trên máy bằng Whisper CPU, rồi dịch văn bản qua mạng.</span></li>
+      <li><a href="#guide" data-en="Four-step setup">Hướng dẫn thiết lập trong bốn bước</a><span data-en="Connect a service, test your mic, try a translation and join with a virtual mic.">Kết nối dịch vụ, kiểm tra mic, thử dịch và chọn mic ảo khi vào họp.</span></li>
+      <li><strong data-en="Captions and speech">Phụ đề và giọng đọc</strong><span data-en="Resize captions, follow the highlighted English word during playback and choose from five VieNeu modes.">Đổi kích thước phụ đề, theo dõi từ tiếng Anh được tô sáng khi phát và chọn một trong năm chế độ VieNeu.</span></li>
+    </ul>
+  </div>
+</section>
 <section id="guide" class="wrap block">
   <div class="heading">
     <div class="eyebrow"><span data-en="Quick start">Hướng dẫn nhanh</span></div>
@@ -110,10 +129,10 @@
   </div>
   <div class="tour">
     <div id="steps">
-      <button aria-pressed="true"><b>01</b><span><strong data-en="Connect and test">Kết nối và kiểm tra mic</strong><small data-en="Extract Portable, open MeetingVoiceBridge-v5.exe and choose Get started. Connect a service, select your physical microphone and test it for two seconds.">Giải nén Portable, mở MeetingVoiceBridge-v5.exe và chọn Bắt đầu. Kết nối dịch vụ dịch, chọn mic thật và thử nói trong hai giây.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button aria-pressed="true"><b>01</b><span><strong data-en="Connect and test">Kết nối và kiểm tra mic</strong><small data-en="Extract Portable, open MeetingVoiceBridge-v5.exe and choose Get started. To repeat, select Guide → Open setup guide. Connect a service, select your physical microphone and test it for two seconds.">Giải nén Portable, mở MeetingVoiceBridge-v5.exe và chọn Bắt đầu. Để xem lại, chọn Hướng dẫn → Mở hướng dẫn thiết lập. Kết nối dịch vụ dịch, chọn mic thật và thử nói trong hai giây.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       <button aria-pressed="false"><b>02</b><span><strong data-en="Hold T to speak">Giữ T để nói</strong><small data-en="Choose VI ↔ EN or VI ↔ DE. Hold T, speak Vietnamese and release. In your meeting app select the virtual mic shown in V-Bridge and keep your own headphones as output.">Chọn VI ↔ EN hoặc VI ↔ DE. Giữ T, nói tiếng Việt rồi thả phím. Khi vào họp, chọn mic ảo V-Bridge hiển thị và giữ tai nghe thật làm đầu ra.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       <button aria-pressed="false"><b>03</b><span><strong data-en="Follow replies">Nghe câu trả lời</strong><small data-en="Open Two-way translation. Choose meeting audio, captions or speech and click Start listening. Click Stop listening when done. Hiding captions keeps capture running.">Mở Dịch hai chiều. Chọn nguồn âm thanh cuộc họp, phụ đề hoặc giọng đọc rồi bấm Bắt đầu nghe. Bấm Dừng nghe khi xong. Ẩn phụ đề vẫn tiếp tục thu âm thanh.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-      <button aria-pressed="false"><b>04</b><span><strong data-en="Review history">Xem lại lịch sử</strong><small data-en="If history is enabled, review previous translations or clear them. Turn off text history in Settings and switch off Record if you do not want to keep recordings.">Nếu bật lưu lịch sử, bạn có thể xem lại các lượt dịch và xóa khi cần. Tắt lưu văn bản trong Cài đặt và tắt Ghi âm nếu bạn không muốn giữ bản ghi.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button aria-pressed="false"><b>04</b><span><strong data-en="Review history">Xem lại lịch sử</strong><small data-en="Review or delete saved turns. Recorded turns keep their transcripts even when text history is off. To avoid saving new turns, turn off Record and disable text history in Settings.">Xem lại hoặc xóa các lượt đã lưu. Lượt có ghi âm vẫn giữ nội dung chữ khi bạn tắt lưu văn bản. Để ngừng lưu các lượt mới, tắt cả Ghi âm và tùy chọn lưu nội dung dịch trong Thiết lập.</small></span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <figure>
       <button id="zoom" aria-label="Phóng to / Enlarge"><img id="shot" src="get-started-580.png" alt="V-Bridge · Bắt đầu"><svg class="ico expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
@@ -121,6 +140,36 @@
     </figure>
   </div>
   <dialog><button id="close" aria-label="Đóng / Close"><svg class="ico close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button><img id="large" alt="V-Bridge"></dialog>
+</section>
+<section id="modes" class="wrap block">
+  <div class="heading">
+    <h2 data-en="Compare translation modes">So sánh các chế độ dịch</h2>
+  </div>
+  <div class="mode-grid">
+    <div class="mode">
+      <h3>Gemini Live</h3>
+      <p class="mode-direction" data-en="Vietnamese ↔ English or German">Việt ↔ Anh hoặc Đức</p>
+      <p data-en="Streams speech to Google for live translation. Requires a Gemini API key and an internet connection.">Gửi lời nói tới Google để dịch trực tiếp. Cần khóa API Gemini và kết nối mạng.</p>
+    </div>
+    <div class="mode">
+      <h3>Eco</h3>
+      <p class="mode-direction" data-en="Vietnamese ↔ English or German">Việt ↔ Anh hoặc Đức</p>
+      <p data-en="Whisper CPU recognizes replies on your PC. For your own speech, recognition uses Gemini and requires a Gemini API key. Both directions translate text online.">Whisper CPU nhận dạng lời người bên kia trên máy của bạn. Ở chiều nói, Gemini nhận dạng lời nói của bạn và cần khóa API Gemini. Cả hai chiều đều dịch văn bản qua mạng.</p>
+    </div>
+    <div class="mode">
+      <h3 data-en="Local Whisper">Whisper trên máy</h3>
+      <p class="mode-direction" data-en="Vietnamese → English">Việt → Anh</p>
+      <p data-en="Translates your speech offline with Whisper and a Windows English voice. Use Full or install the Whisper CPU add-on with Lite or Portable.">Dịch lời nói của bạn ngoại tuyến bằng Whisper và giọng tiếng Anh của Windows. Dùng bản Full hoặc cài thêm gói Whisper CPU cho Lite hoặc Portable.</p>
+    </div>
+  </div>
+  <div class="eco-setup">
+    <h3 data-en="Set up Eco for incoming speech">Thiết lập Eco cho chiều nghe</h3>
+    <ol>
+      <li><span data-en="Use Full, or close V-Bridge and extract the Whisper CPU add-on next to the executable for Lite or Portable.">Dùng bản Full hoặc thoát V-Bridge rồi giải nén gói Whisper CPU vào thư mục chứa tệp chạy của bản Lite hoặc Portable.</span> <a href="#download" data-en="See downloads">Xem gói tải xuống</a></li>
+      <li data-en="Open Two-way translation, choose Eco and select the meeting audio source. Stay online for text translation.">Mở Dịch hai chiều, chọn Tiết kiệm (Eco) rồi chọn nguồn âm thanh cuộc họp. Giữ kết nối mạng để dịch văn bản.</li>
+      <li data-en="Choose captions or install VieNeu for Vietnamese speech, then select Start listening.">Chọn phụ đề hoặc cài VieNeu để nghe giọng đọc tiếng Việt, rồi bấm Bắt đầu nghe.</li>
+    </ol>
+  </div>
 </section>
 <section id="download">
   <div class="wrap block">
@@ -142,17 +191,28 @@
       <a href="https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0"><span data-en="Release notes">Ghi chú phát hành</span><svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
     <p data-en="The Lite and Full installers are unsigned and may be blocked by Windows. Check with your administrator on managed devices. AI services may charge separately.">Bộ cài Lite và Full chưa được ký số. Windows có thể chặn cài đặt. Hãy kiểm tra với quản trị viên nếu bạn dùng máy công ty. Dịch vụ AI có thể tính phí riêng.</p>
+    <div class="requirements">
+      <h3 data-en="System requirements">Yêu cầu hệ thống</h3>
+      <ul>
+        <li data-en="Windows 10 or 11 x64, build 19041 or later. Capturing audio from a specific meeting app requires build 20348 or later.">Windows 10 hoặc 11 x64, bản dựng 19041 trở lên. Thu âm thanh riêng từ ứng dụng họp cần bản dựng 20348 trở lên.</li>
+        <li data-en="A microphone for speaking and headphones or speakers for playback. To send translated speech into a call, select the virtual microphone shown in V-Bridge. The optional VB-CABLE driver is available separately.">Cần mic để nói và tai nghe hoặc loa để nghe. Để gửi bản dịch vào cuộc họp, chọn mic ảo được hiển thị trong V-Bridge. Trình điều khiển VB-CABLE tùy chọn được tải riêng.</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section class="wrap block" id="faq">
   <div><div class="eyebrow"><span data-en="Support">Hỗ trợ</span></div>
     <h2 data-en="Common questions">Câu hỏi thường gặp</h2>
-    <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/FAQ.md"><span data-en="Read more on GitHub">Xem thêm trên GitHub</span><svg class="ico arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    <div class="support-links">
+      <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/FAQ.md"><span data-en="Read more on GitHub">Xem thêm trên GitHub</span><svg class="ico arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <a href="https://github.com/MinhHau0747/v-bridge-releases/issues/new?template=bug_report.yml"><span data-en="Report a bug">Báo lỗi</span><svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
   </div>
   <div><details><summary><span data-en="Is V-Bridge free?">V-Bridge có miễn phí không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="The EULA allows free personal and work use. Cloud providers may charge separately. Gemini Live requires an API key and internet access.">Bạn được sử dụng ứng dụng miễn phí cho cá nhân và công việc theo EULA. Dịch vụ đám mây có thể tính phí riêng. Gemini Live cần khóa API và kết nối mạng.</p></details>
-    <details><summary><span data-en="Can I translate offline?">Tôi có thể dịch ngoại tuyến không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Local Whisper and Windows speech support offline Vietnamese to English translation. Full includes Whisper. For Lite or Portable, extract the Whisper CPU add-on next to the executable. Incoming translation still uses online services.">Có thể dịch từ tiếng Việt sang tiếng Anh trên máy bằng Whisper và giọng đọc Windows. Bản Full đã bao gồm Whisper. Với Portable hoặc Lite, giải nén gói Whisper CPU vào thư mục chứa tệp chạy. Tính năng nghe hai chiều vẫn dùng dịch vụ trực tuyến.</p></details>
-    <details><summary><span data-en="Why can only I hear the translation?">Vì sao chỉ mình tôi nghe được bản dịch?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="The setup preview plays only on your device. Select the virtual mic during a call. With VB-Cable, send translated audio to CABLE Input in V-Bridge and pick CABLE Output in the call. The optional driver is a separate download.">Trong Bắt đầu, bản dịch thử chỉ phát trên máy của bạn. Khi họp, chọn đúng mic ảo. Nếu dùng VB-Cable, V-Bridge gửi âm thanh đến CABLE Input, ứng dụng họp nhận từ CABLE Output. Trình điều khiển này cần tải riêng.</p></details>
+    <details><summary><span data-en="Can I translate offline?">Tôi có thể dịch ngoại tuyến không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-en="Local Whisper supports offline Vietnamese to English speech. Incoming translation needs internet access.">Whisper trên máy hỗ trợ dịch lời nói từ tiếng Việt sang tiếng Anh ngoại tuyến. Chiều nghe cần kết nối mạng.</span> <a href="#modes" data-en="Compare translation modes">So sánh các chế độ dịch</a></p></details>
+    <details><summary><span data-en="Why can only I hear the translation?">Vì sao chỉ mình tôi nghe được bản dịch?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="The setup preview plays only on your device. Select the virtual mic during a call. With VB-CABLE, send translated audio to CABLE Input in V-Bridge and pick CABLE Output in the call.">Trong Bắt đầu, bản dịch thử chỉ phát trên máy của bạn. Khi họp, chọn đúng mic ảo. Nếu dùng VB-CABLE, V-Bridge gửi âm thanh đến CABLE Input, ứng dụng họp nhận từ CABLE Output.</p></details>
     <details><summary><span data-en="Where does meeting data go?">Dữ liệu cuộc họp đi đâu?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Get permission before processing audio. Your service may receive audio, text and context. App capture can include several tabs, and device capture can include notifications. Check recording and listening settings before a call.">Xin phép người tham gia trước khi xử lý âm thanh. Dịch vụ bạn chọn có thể nhận âm thanh, văn bản và ngữ cảnh. Nguồn ứng dụng có thể gồm nhiều tab. Nguồn thiết bị có thể gồm cả thông báo. Kiểm tra nguồn và chế độ ghi trước cuộc gọi.</p></details>
+    <details><summary><span data-en="How do I stop saving new turns?">Làm sao để ngừng lưu các lượt dịch mới?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Turn off Record and uncheck “Save the text of each turn” in Settings. A recorded turn keeps its transcript even when text history is disabled. You can delete existing entries from History.">Tắt Ghi âm và bỏ chọn “Lưu nội dung dịch (chữ) của từng lượt” trong Thiết lập. Lượt có ghi âm vẫn giữ nội dung chữ khi bạn tắt lưu văn bản. Bạn có thể xóa các lượt đã lưu trong Lịch sử.</p></details>
     <details><summary><span data-en="How do I update?">Cập nhật phiên bản mới thế nào?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Right-click V-Bridge in the system tray and choose Exit. For Portable, extract the new ZIP into a fresh folder. For an installed copy, use the corresponding installer when allowed by your device policy.">Bấm chuột phải vào biểu tượng V-Bridge ở khay hệ thống và chọn Thoát. Với Portable, giải nén bản mới vào một thư mục mới. Với bản cài đặt, chạy bộ cài tương ứng khi chính sách thiết bị cho phép.</p></details></div>
 </section>
 <footer class="wrap">
