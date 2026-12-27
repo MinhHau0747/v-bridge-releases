@@ -23,6 +23,12 @@ try {
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href)), [])
     }
     await layout()
+    assert.equal(await $('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark')
+    assert.equal(await $('#halo').evaluate(el => el.width > 0 && el.height > 0), true)
+    assert.equal(await page.evaluate(() => ['body', 'article', '.bubble'].every(selector => {
+      const channels = getComputedStyle(document.querySelector(selector)).backgroundColor.match(/[0-9.]+/g)
+      return channels.slice(0,3).every(c => Number(c) < 80)
+    })), true)
     assert.equal(await $('.github.ico').last().evaluate(icon => getComputedStyle(icon).paddingLeft), '0px')
     if (width < 800) assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
     assert.equal(await $('html').getAttribute('lang'), 'vi')
@@ -59,6 +65,7 @@ try {
       await button.click()
       assert.equal(await button.getAttribute('aria-pressed'), 'true')
       await $('#shot').evaluate(img => img.decode())
+      assert.doesNotMatch(await $('#shot').getAttribute('src'), /light|^history\.png/)
       assert.ok(await $('#caption').innerText())
     }
     await $('#zoom').click()

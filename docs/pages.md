@@ -18,6 +18,12 @@ All five v5.8.0 asset URLs returned HTTP 200 with the expected sizes. The four p
 
 ## Maintenance
 
+### Dark redesign
+
+- [ ] Check the original light page against the new dark theme checks.
+- [ ] Build the animated voice ring and a subdued background. Replace the three light screenshots with existing public dark equivalents.
+- [ ] Verify the demo in both languages, reduced motion, small screens, guide, packages and sharing preview. Publish and check the live page.
+
 From this public repository, use Node.js and Playwright with Chromium installed. Run `node scripts/check-pages.mjs` locally or pass the live URL as the first argument. Set `CHROMIUM` to override the executable path. For each new version, update release URLs, sizes and screenshot labels in `site/index.html` and `site/app.js` together with the README.
 
 After review on main, publish with `git subtree push --prefix=site origin gh-pages` from a full clone of this repository. Do not publish the desktop application's private working tree.
