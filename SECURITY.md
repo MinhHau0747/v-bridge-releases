@@ -4,7 +4,7 @@ Use a [private GitHub vulnerability report](https://github.com/MinhHau0747/v-bri
 
 ## Versions and updates
 
-These guides describe **V-Bridge 5.8.0 for Windows x64**. Use the [official releases page](https://github.com/MinhHau0747/v-bridge-releases/releases) to check the newest available release and its notes. This repository does not currently publish a version-by-version security maintenance or end-of-support schedule. The version named in a guide is not a promise of a support period, backported fixes or a response deadline.
+These guides describe **V-Bridge 5.8.1 for Windows x64**. Use the [official releases page](https://github.com/MinhHau0747/v-bridge-releases/releases) to check the newest available release and its notes. This repository does not currently publish a version-by-version security maintenance or end-of-support schedule. The version named in a guide is not a promise of a support period, backported fixes or a response deadline.
 
 Report a suspected vulnerability even if you found it in an older release. Include the exact version; if safe and practical, state whether it also occurs in the newest release. Do not repeat a test that would expose real meeting content or credentials. See [download verification and safe updates](TROUBLESHOOTING.md#verify-downloads-and-update-safely).
 

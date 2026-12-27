@@ -1,10 +1,10 @@
 [English](README.md) · **Tiếng Việt**
 
-# V-Bridge 5.8.0 cho Windows x64
+# V-Bridge 5.8.1 cho Windows x64
 
 **Bạn nói tiếng Việt, người bên kia nghe tiếng Anh hoặc tiếng Đức.** Khi họ trả lời, bạn có thể đọc phụ đề hoặc nghe bản dịch tiếng Việt ngay trong cuộc họp.
 
-**[Tải Portable · 78,8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/V-Bridge-5.8.0-Portable-win-x64.zip)** · [Thử hội thoại mẫu](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Hướng dẫn nhanh](#cuộc-gọi-đầu-tiên)
+**[Tải Portable · 78,8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip)** · [Thử hội thoại mẫu](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Hướng dẫn nhanh](#cuộc-gọi-đầu-tiên)
 
 ![Câu hỏi tiếng Anh, phụ đề tiếng Việt và câu trả lời mẫu](assets/two-way-580-light.png)
 
@@ -12,14 +12,14 @@
 
 | Gói | Dung lượng | Phù hợp khi |
 | --- | ---: | --- |
-| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/V-Bridge-5.8.0-Portable-win-x64.zip) | 78,8 MB | Muốn giải nén và chạy ngay |
-| [Lite](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 67,7 MB | Muốn có lối tắt trong Start và trình gỡ cài đặt |
-| [Full](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1,59 GB | Cần Whisper cho CPU và GPU NVIDIA |
-| [Whisper CPU](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369,5 MB | Bổ sung dịch ngoại tuyến hoặc nghe Eco cho Lite và Portable |
+| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip) | 78,8 MB | Muốn giải nén và chạy ngay |
+| [Lite](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 67,7 MB | Muốn có lối tắt trong Start và trình gỡ cài đặt |
+| [Full](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1,59 GB | Cần Whisper cho CPU và GPU NVIDIA |
+| [Whisper CPU](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369,5 MB | Bổ sung dịch ngoại tuyến hoặc nghe Eco cho Lite và Portable |
 
-[Đối chiếu SHA-256](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/SHA256SUMS.txt) · [Ghi chú phát hành](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0)
+[Đối chiếu SHA-256](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/SHA256SUMS.txt) · [Ghi chú phát hành](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.1)
 
-Bộ cài Lite và Full chưa được ký số. Windows Application Control đã chặn cả hai trong lần thử bằng Windows Sandbox. Nếu dùng máy công ty, hãy hỏi quản trị viên. Ứng dụng miễn phí theo [thỏa thuận sử dụng](EULA-Bridge.txt). Dịch vụ AI có thể tính phí riêng.
+Bộ cài Lite và Full chưa được ký số. Windows hoặc chính sách của công ty có thể chặn bộ cài. Nếu dùng máy công ty, hãy hỏi quản trị viên. Ứng dụng miễn phí theo [thỏa thuận sử dụng](EULA-Bridge.txt). Dịch vụ AI có thể tính phí riêng.
 
 Khi cập nhật, bấm chuột phải vào biểu tượng V-Bridge ở khay hệ thống và chọn **Thoát**. Với Portable, giải nén vào thư mục mới và bổ sung lại Whisper nếu cần. Với Lite hoặc Full, chạy bộ cài tương ứng.
 
@@ -77,7 +77,13 @@ Bạn có thể chọn riêng chế độ nói và nghe.
 
 </details>
 
-Bản 5.8.0 có bốn bước thiết lập, tiếng Đức, Eco, năm chế độ VieNeu và phụ đề có thể thay đổi kích thước. Từ tiếng Anh được tô sáng theo thời điểm phát ước tính trên máy bạn. [Xem lịch sử cập nhật](CHANGELOG.md).
+## Có gì mới trong 5.8.1?
+
+Mở **Thiết lập → Cập nhật → Có gì mới?** để xem thay đổi của 9 phiên bản từ 5.0.0 đến 5.8.1 ngay cả khi ngoại tuyến. Ứng dụng tô nổi bật phiên bản bạn đang dùng và hiển thị nội dung theo ngôn ngữ giao diện.
+
+![Lịch sử cập nhật trong V-Bridge 5.8.1](assets/whats-new-581.png)
+
+[Xem changelog trên GitHub](CHANGELOG.md)
 
 ## Quyền riêng tư và hỗ trợ
 

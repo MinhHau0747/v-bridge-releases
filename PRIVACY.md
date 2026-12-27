@@ -1,4 +1,4 @@
-# Privacy in V-Bridge 5.8.0 for Windows
+# Privacy in V-Bridge 5.8.1 for Windows
 
 [Tiếng Việt](README.vi.md) · [FAQ](FAQ.md) · [Private reports](SECURITY.md)
 

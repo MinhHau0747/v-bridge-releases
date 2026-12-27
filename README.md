@@ -6,17 +6,17 @@
 Speak Vietnamese. Your team hears English or German. Follow their replies in Vietnamese.</p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img alt="Version 5.8.0" src="https://img.shields.io/badge/version-5.8.0-7655ce"></a>
+  <a href="CHANGELOG.md"><img alt="Version 5.8.1" src="https://img.shields.io/badge/version-5.8.1-7655ce"></a>
   <a href="#downloads-for-windows-x64"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4"></a>
   <a href="https://github.com/MinhHau0747/v-bridge-releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/MinhHau0747/v-bridge-releases/total?label=downloads"></a>
   <a href="EULA-Bridge.txt"><img alt="Free to use" src="https://img.shields.io/badge/free_to_use-238636"></a>
 </p>
 
-**[Download Portable · 78.8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/V-Bridge-5.8.0-Portable-win-x64.zip)** · [Try the demo](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Website](https://minhhau0747.github.io/v-bridge-releases/) · [Quick start](#set-up-your-first-call)
+**[Download Portable · 78.8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip)** · [Try the demo](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Website](https://minhhau0747.github.io/v-bridge-releases/) · [Quick start](#set-up-your-first-call)
 
 ![V-Bridge showing an English question, Vietnamese captions and a translated reply](assets/two-way-580.gif)
 
-*V-Bridge 5.8.0 with a sample conversation. [Watch the short walkthrough](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.8.0-Overview.mp4).*
+*Sample conversation in V-Bridge 5.8.0. [Watch the short walkthrough](https://raw.githubusercontent.com/MinhHau0747/v-bridge-releases/main/media/V-Bridge-5.8.0-Overview.mp4).*
 
 ## What you can do
 
@@ -28,16 +28,16 @@ Speak Vietnamese. Your team hears English or German. Follow their replies in Vie
 
 | Package | Size | Best for |
 | --- | ---: | --- |
-| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/V-Bridge-5.8.0-Portable-win-x64.zip) | 78.8 MB | Trying the app without installing |
-| [Lite installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 67.7 MB | Start menu shortcut and uninstaller |
-| [Full installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.59 GB | Bundled Whisper CPU and NVIDIA GPU support |
-| [Whisper CPU add-on](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369.5 MB | Adding offline speech translation or Eco listening to Portable or Lite |
+| [Portable ZIP](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip) | 78.8 MB | Trying the app without installing |
+| [Lite installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Lite-Setup-win-x64.exe) | 67.7 MB | Start menu shortcut and uninstaller |
+| [Full installer](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Setup-win-x64.exe) | 1.59 GB | Bundled Whisper CPU and NVIDIA GPU support |
+| [Whisper CPU add-on](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip) | 369.5 MB | Adding offline speech translation or Eco listening to Portable or Lite |
 
-[Verify SHA-256](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.0/SHA256SUMS.txt) · [How to check a file](FAQ.md) · [Release notes](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0)
+[Verify SHA-256](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/SHA256SUMS.txt) · [How to check a file](FAQ.md) · [Release notes](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.1)
 
 **Before you install**
 
-Lite and Full are unsigned. Windows Application Control blocked both installers in Sandbox testing. On a managed PC, check with your administrator. The app is [free to use under its EULA](EULA-Bridge.txt). Cloud providers may charge separately.
+Lite and Full are unsigned. Windows or your organization may block them. On a managed PC, check with your administrator. The app is [free to use under its EULA](EULA-Bridge.txt). Cloud providers may charge separately.
 
 **Updating?** Right-click the V-Bridge tray icon and choose **Exit**. Extract Portable into a fresh folder or run the matching installer. Add Whisper to the new folder if needed.
 
@@ -105,7 +105,9 @@ Still images · [Speaking](assets/speak-580.png) · [Floating bar](assets/bar-58
 
 ## What's new
 
-**[5.8.0 · German & Eco Translation](CHANGELOG.md)** adds four-step setup, German, Eco, five VieNeu modes and resizable captions. English word highlighting follows estimated playback on your PC. Timing can differ for your listeners.
+**[5.8.1 · What's New in Settings](CHANGELOG.md)** — Open **Settings → Updates → What's New** to see changes from 5.0.0 through 5.8.1. Your installed version is highlighted. The history follows your interface language and works offline.
+
+![What's New in V-Bridge 5.8.1 with the Vietnamese interface](assets/whats-new-581.png)
 
 [All releases](https://github.com/MinhHau0747/v-bridge-releases/releases) · [Full changelog](CHANGELOG.md)
 

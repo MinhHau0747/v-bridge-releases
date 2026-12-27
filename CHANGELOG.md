@@ -2,6 +2,13 @@
 
 Windows x64 · Published releases, newest first · Dates in UTC
 
+## V-Bridge 5.8.1 — What's New in Settings
+
+[December 27, 2026](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.1)
+
+- Open **Settings → Updates → What's New** to review changes without leaving V-Bridge.
+- Browse all nine releases from 5.0.0 to 5.8.1 offline in English or Vietnamese. The installed version is highlighted.
+
 ## V-Bridge 5.8.0 — German & Eco Translation
 
 [December 26, 2026](https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.0)

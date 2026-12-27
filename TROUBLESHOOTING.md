@@ -105,6 +105,10 @@ Ask IT before installing VB-CABLE, downloading model runtimes or sending meeting
 5. For Portable, extract the new ZIP into a fresh folder. Add compatible optional Whisper files according to the release instructions. For installers, use the official package and follow its prompts.
 6. Recheck services, devices and recording/history switches, then make a test call. Settings live outside the Portable folder and can carry over between versions.
 
+## I cannot find What's New
+
+Check the version under **Settings → Updates**. The button appears starting with 5.8.1. If you still see an older version, exit the tray app before opening the new copy. Check that your shortcut points to the updated installation or the folder you just extracted. The release history opens offline.
+
 ## Still need help?
 
 Use the [bug report form](https://github.com/MinhHau0747/v-bridge-releases/issues/new?template=bug_report.yml) with a synthetic phrase, expected/actual results, package, Windows build, service, voice and audio route. Crop screenshots and remove personal details. Suspected security or privacy problems belong in a [private report](SECURITY.md).

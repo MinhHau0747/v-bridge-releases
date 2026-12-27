@@ -2,6 +2,10 @@
 
 [Tiếng Việt](README.vi.md) · [Setup](README.md#set-up-your-first-call) · [Troubleshooting](TROUBLESHOOTING.md)
 
+## Where can I see what changed?
+
+Starting with 5.8.1, open **Settings → Updates → What's New** (Vietnamese: **Thiết lập → Cập nhật → Có gì mới?**). This offline list covers releases up to your installed version. Use **Check for updates** or the [GitHub releases page](https://github.com/MinhHau0747/v-bridge-releases/releases) for newer builds.
+
 ## Which Windows download should I choose?
 
 Choose **Portable** to extract and run, **Lite** for a Start menu shortcut and uninstaller, or **Full** to include local Whisper CPU and NVIDIA GPU files. Lite and Portable can use the separate Whisper CPU add-on. VieNeu and F5-TTS require additional downloads; Full does not include every optional voice engine. See [Windows x64 downloads](README.md#downloads-for-windows-x64).

@@ -34,7 +34,7 @@ The [aurora deployment](https://github.com/MinhHau0747/v-bridge-releases/commit/
 
 ### Current guide
 
-The 5.8.0 guide uses sample conversations and current captures of setup, speaking, listening and history. The site includes a mode comparison, Eco prerequisites, system requirements and links to feedback forms. Historical media stays available to readers of earlier releases.
+The website lists the 5.8.1 downloads and offline release history. The four guide images still show 5.8.0 because those screens are unchanged. The site includes a mode comparison, Eco prerequisites, system requirements and links to feedback forms. Historical media stays available to readers of earlier releases.
 
 ### Updating the website
 
