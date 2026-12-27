@@ -188,7 +188,6 @@ language(locale)
 function drawVoiceArt() {
   const ctx = byId('arc').getContext('2d')
   if (!ctx) return
-  const {sin,cos} = Math
   let seed = 929
   function random() {
     seed = seed * 16807 % 2147483647
@@ -238,40 +237,47 @@ function drawVoiceArt() {
     ctx.fillStyle = '#edbaff'
     ctx.fillRect(780 + random()*500, random()*626, 1.4, 1.4)
   }
-  // A quiet sound field behind the controls.
+  // Stars and distant ridges stay fixed while the sky drifts.
   const field = byId('field').getContext('2d')
   if (!field) return
-  field.globalCompositeOperation = 'lighter'
-  for (let k = 0; k < 1150; k++) {
-    const x = random()*2560, y = random()*1320
-    const size = .7 + random()**6*2.1
-    if (x < 1150 && y < 880 && random() < .85) continue
-    field.globalAlpha = random()*.67
-    field.fillStyle = '#b7bfff'
+  for (let k = 0; k < 2650; k++) {
+    const x = random()*2560, y = random()*1180
+    const size = .65 + random()**7*2.5
+    if (x < 1150 && y < 880 && random() < .82) continue
+    field.globalAlpha = random()*.7
+    field.fillStyle = '#dbeaff'
     field.fillRect(x,y,size,size)
-    if (size>2.6) glow(field,x,y,8,'#788dff',.55)
+    if (size>3) glow(field,x,y,11,'#809fff',.58)
   }
-  const sweep = field.createLinearGradient(0,0,2560,0)
-  ;['#ab5aff','#9666f8','#da7aff','#863eff','#ffa576','#b26cff','#ff81d8'].forEach((c,i) => sweep.addColorStop(i/6,c))
-  field.fillStyle = sweep
-  field.strokeStyle = sweep
-  for (let n = 0; n < 90; n++) {
-    const t = n/90
+  field.globalAlpha = 1
+  const ridges = [
+    [951,1004,1095,1042,1086,946,1044,1014,971,1094,1026,976,860],
+    [1001,1101,1140,1092,1161,1060,1105,1024,1096,1130,1051,1017,920],
+    [1057,1125,1170,1190,1140,1200,1133,1167,1144,1191,1120,1135,1036],
+    [1114,1170,1207,1276,1234,1280,1188,1254,1298,1240,1228,1178,1141]
+  ]
+  ridges.forEach((points, i) => {
+    const heights = new Float32Array(2561)
+    for (const scale of [90, 38, 19, 9, 4, 2]) {
+      let start = 0
+      for (let x = 0; x < 2560; x += scale) {
+        const end = (random()-.5)*scale**.84
+        for (let j = 0; j < scale && x+j < 2560; j++) {
+          heights[x+j] += start+(end-start)*j/scale
+        }
+        start = end
+      }
+    }
+    field.fillStyle = ['#151b3cc9','#101732','#0b1026','#080b1b'][i]
     field.beginPath()
-    for (let x = 0; x <= 2560; x += 5) {
-      const y = 1115 - x*.15 + 74*sin(x*.004 + t*2.7) + 80*t +
-        66*cos(x*.006-t*3) - 310*Math.exp(-(((x-1810)/490)**2)) +
-        173*Math.exp(-(((x-754)/458)**2)) + 21*sin(x*.008+t*5)
-      field.lineTo(x,y)
-      field.globalAlpha = (.045 + .49*(1-t)**3) * (.28 + .72*Math.min(1,(x/1550)**4))
-      field.fillRect(x,y,1.8,1.8)
+    field.moveTo(0,1320)
+    for (let x = 0; x < 2560; x++) {
+      const a = x*12/2560, n = Math.floor(a)
+      field.lineTo(x,points[n]+(points[n+1]-points[n])*(a-n)+heights[x])
     }
-    if (n%3 === 0) {
-      field.globalAlpha = .09*(1-t)
-      field.lineWidth = 1.4
-      field.stroke()
-    }
-  }
+    field.lineTo(2560,1320)
+    field.fill()
+  })
 }
 drawVoiceArt()
 for (let n = 0; n < 41; n++) {
