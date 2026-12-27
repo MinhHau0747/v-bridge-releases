@@ -24,8 +24,8 @@ try {
     }
     await layout()
     assert.equal(await $('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark')
-    assert.equal(await $('#halo').evaluate(el => el.width > 0 && el.height > 0), true)
-    assert.equal(await page.evaluate(() => ['body', 'article', '.bubble'].every(selector => {
+    assert.equal(await $('#arc').evaluate(el => el.width > 0 && el.height > 0), true)
+    assert.equal(await page.evaluate(() => ['body', 'article', '.studio'].every(selector => {
       const channels = getComputedStyle(document.querySelector(selector)).backgroundColor.match(/[0-9.]+/g)
       return channels.slice(0,3).every(c => Number(c) < 80)
     })), true)
@@ -34,6 +34,10 @@ try {
     assert.equal(await $('html').getAttribute('lang'), 'vi')
     assert.match(await $('h1').innerText(), /tiếng Anh/)
     assert.equal(await $('#target').getAttribute('lang'), 'en')
+    assert.match(await $('#source').innerText(), /ba giờ/)
+    assert.match(await $('#target').innerText(), /3 PM/)
+    assert.equal(await $('#direction').textContent(), 'VI → EN')
+    assert.equal(await $('#meter i').count(), 41)
     const links = await page.evaluate(() => [...new Set([...document.links].map(a => a.href).filter(h => h.includes('/releases/download/')))].sort())
     assert.deepEqual(links, [...new Set(readFileSync('README.md','utf8').match(/https:\/\/github\.com\/[^)\s"]+\/releases\/download\/[^)\s"]+/g))].sort())
     if (process.env.PREVIEW) await page.screenshot({path:'.git/vi-'+width+'.png'})
@@ -44,6 +48,7 @@ try {
     assert.match(await $('#note').innerText(), /giọng|thiết bị/)
     await $('#swap').click()
     assert.equal(await $('#target').getAttribute('lang'), 'vi')
+    assert.equal(await $('#direction').textContent(), 'DE → VI')
     await $('#swap').click()
     await page.keyboard.down('t')
     assert.ok(await $('#demo.active').count())

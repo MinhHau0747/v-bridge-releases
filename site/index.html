@@ -9,18 +9,18 @@
   <meta property="og:title" content="V-Bridge · Phiên dịch giọng nói hai chiều">
   <meta property="og:url" content="https://minhhau0747.github.io/v-bridge-releases/">
   <meta property="og:description" content="Dùng thử bản mô phỏng hội thoại Việt ↔ Anh, Việt ↔ Đức. Tải V-Bridge 5.8.0 cho Windows x64.">
-  <meta property="og:image" content="https://minhhau0747.github.io/v-bridge-releases/preview.png?v=2">
-  <meta name="theme-color" content="#090a16">
+  <meta property="og:image" content="https://minhhau0747.github.io/v-bridge-releases/preview.png?v=3">
+  <meta name="theme-color" content="#100d1b">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body id="top">
 <div class="sky">
   <canvas id="field" width="2560" height="1320" aria-hidden="true"></canvas>
   <header class="wrap">
-    <a href="#top" class="brand"><img src="icon.png" width="42" height="42" alt="">V-Bridge</a>
+    <a href="#top" class="brand"><svg class="wordmark" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 13v6M9.5 7v18M16 2v28M22.5 8v16M29 13v6"/></g></svg>V-Bridge</a>
     <nav id="nav">
       <a href="#demo"><span data-en="Demo">Trải nghiệm</span></a>
       <a href="#guide"><span data-en="Get started">Hướng dẫn</span></a>
@@ -47,30 +47,36 @@
     </div>
     <section id="demo" aria-label="Demo">
       <div class="studio">
-        <div class="orbit" aria-hidden="true">
-          <canvas id="halo" width="1200" height="1200"></canvas>
-          <div class="core">
-            <div class="equalizer"><i></i><i></i><i></i><i></i><i></i></div>
+        <canvas id="arc" width="1280" height="980" aria-hidden="true"></canvas>
+        <div class="flare" aria-hidden="true"></div>
+        <div class="appbar">
+          <strong><svg class="wordmark" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 13v6M9.5 7v18M16 2v28M22.5 8v16M29 13v6"/></g></svg>V-Bridge</strong>
+          <div class="switch">
+            <button id="en" aria-pressed="true">VI ↔ EN</button>
+            <button id="de" aria-pressed="false">VI ↔ DE</button>
           </div>
         </div>
-        <div class="bubble first">
-          <div class="speaker"><span id="from" class="flag vi"></span><span id="fromLabel">Bạn nói</span><svg class="ico mic" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></div>
-          <p id="source" lang="vi">Tôi sẽ gửi báo cáo vào chiều nay.</p>
-        </div>
-        <div class="bubble last">
-          <div class="speaker"><span id="to" class="flag en"></span><span id="toLabel">Họ nghe</span>
-            <button id="listen" aria-label="Nghe câu mẫu" title="Nghe câu mẫu"><svg class="ico voice" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+        <div class="workspace">
+          <div class="rail">
+            <button id="sample" aria-label="Câu mẫu tiếp theo"><svg class="ico mic" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg></button>
+            <button id="swap" aria-label="Đảo chiều"><svg class="ico swap" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg></button>
+            <button id="history" aria-label="Xem lịch sử"><svg class="ico clock" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
+            <button id="listen" aria-label="Nghe câu mẫu"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z"/></svg></button>
           </div>
-          <p id="target" lang="en" aria-live="polite">I’ll send the report this afternoon.</p>
+          <div class="transcript">
+            <div class="state"><i></i><span id="state">Sẵn sàng</span></div>
+            <div class="pair">
+              <div id="direction">VI → EN</div>
+              <div><b id="from">VI</b><p id="source" lang="vi">Tôi sẽ gửi báo cáo trước ba giờ chiều.</p></div>
+              <div><b id="to">EN</b><p id="target" lang="en" aria-live="polite">I’ll send the report by 3 PM.</p></div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="console">
-        <div class="switch">
-          <button id="en" aria-pressed="true">VI ↔ EN</button>
-          <button id="de" aria-pressed="false">VI ↔ DE</button>
+        <div class="console">
+          <div id="meter" aria-hidden="true"></div>
+          <button id="talk"><svg class="ico mic" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg><span data-en="Hold T to try">Giữ T để thử</span></button>
+          <button id="read" aria-label="Nghe câu mẫu"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2zm18 0h-4v7h2a2 2 0 0 0 2-2z"/></svg></button>
         </div>
-        <button id="swap" aria-label="Đảo chiều" title="Đảo chiều"><svg class="ico swap" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4"/></svg></button>
-        <button id="talk"><kbd>T</kbd><span data-en="Hold to try">Giữ để thử</span></button>
       </div>
       <p class="notice" id="note" role="status">Mô phỏng bằng câu mẫu · Không thu âm</p>
     </section>
@@ -136,7 +142,7 @@
     <details><summary><span data-en="How do I update?">Cập nhật phiên bản mới thế nào?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Right-click V-Bridge in the system tray and choose Exit. For Portable, extract the new ZIP into a fresh folder. For an installed copy, use the corresponding installer when allowed by your device policy.">Bấm chuột phải vào biểu tượng V-Bridge ở khay hệ thống và chọn Thoát. Với Portable, giải nén bản mới vào một thư mục mới. Với bản cài đặt, chạy bộ cài tương ứng khi chính sách thiết bị cho phép.</p></details></div>
 </section>
 <footer class="wrap">
-  <a href="#top" class="brand"><img src="icon.png" width="42" height="42" alt="">V-Bridge</a>
+  <a href="#top" class="brand"><svg class="wordmark" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M3 13v6M9.5 7v18M16 2v28M22.5 8v16M29 13v6"/></g></svg>V-Bridge</a>
   <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/PRIVACY.md"><span data-en="Privacy">Quyền riêng tư</span></a>
   <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/EULA-Bridge.txt"><span data-en="App EULA">Điều khoản ứng dụng</span></a>
   <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/LICENSE.md"><span data-en="Docs license">Giấy phép tài liệu</span></a>

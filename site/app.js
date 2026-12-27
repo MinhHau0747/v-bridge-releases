@@ -5,7 +5,7 @@ phrases.forEach(node => { node.dataset.vi = node.textContent })
 const choose = (vi, en) => root.lang === 'vi' ? vi : en
 const samples = [
   [
-    ['Tôi sẽ gửi báo cáo vào chiều nay.', 'I’ll send the report this afternoon.', 'Ich schicke den Bericht heute Nachmittag.'],
+    ['Tôi sẽ gửi báo cáo trước ba giờ chiều.', 'I’ll send the report by 3 PM.', 'Ich schicke den Bericht bis 15 Uhr.'],
     ['Mình cùng xem lại bản thiết kế nhé.', 'Let’s review the design together.', 'Gehen wir den Entwurf gemeinsam durch.'],
     ['Hẹn gặp lại vào sáng mai nhé!', 'See you tomorrow morning!', 'Bis morgen früh!']
   ],
@@ -22,6 +22,7 @@ let playing
 const synth = window.speechSynthesis
 const note = byId('note')
 function hint() {
+  byId('state').textContent = choose('Sẵn sàng','Ready')
   note.textContent = choose('Mô phỏng bằng câu mẫu · Không thu âm', 'Sample conversation · No recording')
 }
 function stop() {
@@ -38,14 +39,13 @@ function conversation() {
   const to = incoming ? 'vi' : pair
   const sample = samples[Number(incoming)][index]
   const text = lang => sample[{vi:0, en:1, de:2}[lang]]
-  byId('from').className = 'flag ' + from
-  byId('to').className = 'flag ' + to
+  byId('from').textContent = from.toUpperCase()
+  byId('to').textContent = to.toUpperCase()
+  byId('direction').textContent = from.toUpperCase() + ' → ' + to.toUpperCase()
   byId('source').lang = from
   byId('target').lang = to
   byId('source').textContent = text(from)
   byId('target').textContent = text(to)
-  byId('fromLabel').textContent = incoming ? choose('Họ nói', 'They say') : choose('Bạn nói', 'You say')
-  byId('toLabel').textContent = incoming ? choose('Bạn nghe', 'You hear') : choose('Họ nghe', 'They hear')
   byId('headline').textContent = pair === 'en' ? choose('Họ nghe tiếng Anh.', 'They hear English.') : choose('Họ nghe tiếng Đức.', 'They hear German.')
   for (const lang of ['en', 'de']) byId(lang).setAttribute('aria-pressed', pair === lang)
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -65,10 +65,12 @@ byId('listen').onclick = () => {
   const line = byId('target')
   const voice = synth?.getVoices().find(v => v.localService && v.lang.split(/[-_]/)[0] === line.lang)
   const unavailable = () => {
+    hint()
     note.textContent = choose('Không có giọng đọc cục bộ phù hợp trên thiết bị này.', 'No matching local voice on this device.')
   }
   if (!voice) return unavailable()
   const speech = new SpeechSynthesisUtterance(line.textContent)
+  byId('state').textContent = choose('Đang phát','Playing')
   speech.lang = voice.lang
   speech.voice = voice
   playing = speech
@@ -91,6 +93,7 @@ const talk = byId('talk')
 function press() {
   stop()
   demo.classList.add('active')
+  byId('state').textContent = choose('Đang nghe · Mô phỏng', 'Listening · Demo')
   note.textContent = choose('Thả để xem câu mẫu tiếp theo', 'Release for the next example')
 }
 function release() {
@@ -102,6 +105,12 @@ function release() {
 function cancel() {
   demo.classList.remove('active')
   hint()
+}
+byId('read').onclick = byId('listen').onclick
+byId('sample').onclick = () => { press(); release() }
+byId('history').onclick = () => {
+  byId('steps').lastElementChild.click()
+  byId('guide').scrollIntoView()
 }
 talk.onpointerdown = e => {
   if (e.button !== 0) return
@@ -159,6 +168,10 @@ function language(lang) {
     byId(id).setAttribute('aria-label', label)
     byId(id).title = label
   }
+  for (const [id,label] of [['sample', choose('Câu mẫu tiếp theo','Next sample')],['history',choose('Hướng dẫn xem lịch sử','History guide')],['read',byId('listen').title]]) {
+    byId(id).title = label
+    byId(id).setAttribute('aria-label',label)
+  }
   conversation()
   guide()
 }
@@ -171,13 +184,11 @@ let locale = 'vi'
 try { if (localStorage.getItem(key) === 'en') locale = 'en' } catch {}
 language(locale)
 
-// Render the artwork once, then let the compositor move it without a frame loop.
+// A translucent arc in the upper right, matching the desktop talk view.
 function drawVoiceArt() {
-  const ring = byId('halo')
-  const ctx = ring.getContext('2d')
+  const ctx = byId('arc').getContext('2d')
   if (!ctx) return
-  const turn = Math.PI * 2
-  const { sin, cos } = Math
+  const {sin,cos} = Math
   let seed = 929
   function random() {
     seed = seed * 16807 % 2147483647
@@ -191,52 +202,42 @@ function drawVoiceArt() {
     g.fillStyle = gradient
     g.fillRect(x-r,y-r,2*r,2*r)
   }
-  // A luminous, twisted ribbon around a dark core.
-  ctx.translate(600,600)
   ctx.globalCompositeOperation = 'lighter'
-  const color = ctx.createConicGradient(0,0,0)
-  const spectrum = ['#b461ff','#715bff','#4ebeff','#41e4fd','#547aff','#985dff','#ff97cb','#ec82ff','#b461ff']
-  spectrum.forEach((hex,i) => color.addColorStop(i/8,hex))
-  const radius = (a,t) => 377 + 17*sin(4*a+1) + 11*sin(7*a) +
-    54*cos(3*a + 2.1*t) + 28*sin(5*a - t) + 19*sin(2*a + 4*t)
-  for (let i = 0; i < 80; i++) {
-    const a = turn*i/80
-    const r = radius(a,.3)
-    glow(ctx,cos(a)*r,sin(a)*r,162,spectrum[Math.round(i/10)],.069)
+  glow(ctx,1000,255,512,'#742d96',.29)
+  glow(ctx,1160,444,327,'#9c2acc',.23)
+  const gradient = ctx.createLinearGradient(0,45,0,620)
+  ;['#ad56ff00','#b452fe','#ffa282','#e66bff','#bb6dff','#7645f4'].forEach((color,i) =>
+    gradient.addColorStop(i/5,color))
+  ctx.strokeStyle = gradient
+  function line(shift, bend, width, opacity) {
+    ctx.globalAlpha = opacity
+    ctx.lineWidth = width
+    ctx.beginPath()
+    ctx.moveTo(818+shift,38)
+    ctx.bezierCurveTo(849+shift,273,992+shift*.7,445+bend,1350,575+bend)
+    ctx.stroke()
   }
-  ctx.strokeStyle = color
-  for (let band = 0; band < 3; band++) {
-    for (let n = 0; n < 45; n++) {
-      const t = n/44
-      ctx.beginPath()
-      for (let k = 0; k <= 480; k++) {
-        const a = turn*k/480
-        const r = radius(a,t + band*1.34) + (band-1)*8
-        ctx.lineTo(cos(a)*r,sin(a)*r)
-      }
-      ctx.closePath()
-      ctx.globalAlpha = (n === 0 ? .86 : .1 + .21*t*t)*(band === 0 ? 1 : .67)
-      ctx.lineWidth = n === 0 ? 3.2 : 1.35
-      ctx.stroke()
-    }
+  ctx.filter = 'blur(38px)'
+  line(8,0,93,.58)
+  ctx.filter = 'blur(14px)'
+  line(2,0,24,.72)
+  line(62,-28,44,.19)
+  ctx.filter = 'blur(3px)'
+  line(0,0,7,.77)
+  ctx.filter = 'none'
+  line(0,0,4,.98)
+  line(0,0,2,.99)
+  line(49,-29,2,.37)
+  line(87,-51,3,.28)
+  line(110,-32,1.3,.46)
+  line(8,-109,2,.27)
+  glow(ctx,905,272,106,'#ff702d',.42)
+  glow(ctx,1185,499,84,'#ff6336',.4)
+  for (let j = 0; j < 300; j++) {
+    ctx.globalAlpha = random()*.52
+    ctx.fillStyle = '#edbaff'
+    ctx.fillRect(780 + random()*500, random()*626, 1.4, 1.4)
   }
-  // Scatter fine points near the wave. Use a fixed seed for stable previews.
-  ctx.fillStyle = color
-  for (let i = 0; i < 15200; i++) {
-    const a = random()*turn
-    const r = radius(a,random()*4) + (random()-.5)*random()*225
-    const size = .7 + random()**4*3
-    ctx.globalAlpha = .16+random()*.78
-    ctx.fillRect(cos(a)*r,sin(a)*r,size,size)
-  }
-  for (const a of [.2,1.42,2.55,3.29,4.86,5.56]) {
-    const r = radius(a,0)-8
-    const x = cos(a)*r, y = sin(a)*r
-    glow(ctx,x,y,72,spectrum[Math.round(a/turn*8)],.67)
-    glow(ctx,x,y,25,'#e6f5ff',.63)
-    glow(ctx,x,y,9,'#ffffff',1)
-  }
-
   // A quiet sound field behind the controls.
   const field = byId('field').getContext('2d')
   if (!field) return
@@ -251,7 +252,7 @@ function drawVoiceArt() {
     if (size>2.6) glow(field,x,y,8,'#788dff',.55)
   }
   const sweep = field.createLinearGradient(0,0,2560,0)
-  ;['#9861fe','#5734b8','#b074ff','#427dff','#24cdff','#a46cff','#f087ce'].forEach((c,i) => sweep.addColorStop(i/6,c))
+  ;['#ab5aff','#9666f8','#da7aff','#863eff','#ffa576','#b26cff','#ff81d8'].forEach((c,i) => sweep.addColorStop(i/6,c))
   field.fillStyle = sweep
   field.strokeStyle = sweep
   for (let n = 0; n < 90; n++) {
@@ -273,3 +274,10 @@ function drawVoiceArt() {
   }
 }
 drawVoiceArt()
+for (let n = 0; n < 41; n++) {
+  const bar = document.createElement('i')
+  const envelope = Math.exp(-(((n-20)/11)**2))
+  bar.style.height = (12 + 78 * envelope * (.25 + .75*Math.cos(n*.51)**2)) + '%'
+  bar.style.animationDelay = -(n * .068) + 's'
+  byId('meter').append(bar)
+}
