@@ -248,18 +248,14 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => { if (e.code === 'KeyT') release() })
 
 const steps = [...byId('steps').children]
-const shots = [
-  ['get-started-580.png','5.8.0'], ['speak-575.png','5.7.5'],
-  ['two-way-575.png','5.7.5'], ['history-dark.png','5.7.6']
-]
+const shots = ['get-started-580.png', 'speak-580.png', 'two-way-580.png', 'history-580.png']
 let step = 0
 function guide() {
-  const [path, version] = shots[step]
   const title = steps[step].querySelector('strong').textContent
   steps.forEach((button, i) => button.setAttribute('aria-pressed', i === step))
-  byId('shot').src = path
+  byId('shot').src = shots[step]
   byId('shot').alt = 'V-Bridge · ' + title
-  byId('caption').textContent = 'V-Bridge ' + version + ' · ' + title
+  byId('caption').textContent = 'V-Bridge 5.8.0 · ' + title
 }
 steps.forEach((button, i) => button.onclick = () => { step = i; guide() })
 const modal = document.querySelector('dialog')

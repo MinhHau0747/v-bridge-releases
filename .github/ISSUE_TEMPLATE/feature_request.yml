@@ -1,0 +1,38 @@
+name: Feature request / Đề xuất tính năng
+description: Describe a task V-Bridge could make easier, in English or Vietnamese.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Vietnamese is welcome. Search existing issues first. Use invented examples; do not include API keys, meeting content or voice samples.
+        For a reproducible failure, use the bug report form. Sensitive security/privacy reports belong in [private reporting](https://github.com/MinhHau0747/v-bridge-releases/security/advisories/new).
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do? / Bạn muốn làm gì?
+      description: Describe the situation and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired result / Kết quả mong muốn
+      description: Explain how you would use the improvement. A short invented example helps.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context / Bối cảnh liên quan
+      description: Optional. Include languages, meeting app, service, voice engine, hardware or work-PC constraints that affect the request. Do not include organization secrets or identifying details.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives tried / Cách khác đã thử
+      description: Describe any current workaround and why it does not meet the need.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested approach / Cách làm đề xuất
+      description: Optional. Describe a possible change or a public documentation page to improve. Requests do not guarantee implementation or a delivery date.

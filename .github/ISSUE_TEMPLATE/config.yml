@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup and troubleshooting / Thiết lập và xử lý sự cố
+    url: https://github.com/MinhHau0747/v-bridge-releases/blob/main/TROUBLESHOOTING.md
+    about: Check audio routing, services and common Windows issues before filing a report.
+  - name: Private security report / Báo cáo bảo mật riêng tư
+    url: https://github.com/MinhHau0747/v-bridge-releases/security/advisories/new
+    about: Use for exposed keys, unintended capture and sensitive security/privacy issues. Do not post them publicly.

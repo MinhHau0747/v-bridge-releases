@@ -34,6 +34,10 @@ try {
     assert.equal(await $('.github.ico').last().evaluate(icon => getComputedStyle(icon).paddingLeft), '0px')
     if (width < 800) assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
     assert.equal(await $('html').getAttribute('lang'), 'vi')
+    assert.equal(await $('#whats-new h2').textContent(), 'Có gì mới?')
+    assert.equal(await $('#modes h2').textContent(), 'So sánh các chế độ dịch')
+    assert.equal(await $('.requirements h3').textContent(), 'Yêu cầu hệ thống')
+    assert.equal(await $('#faq a[href$="?template=bug_report.yml"]').textContent(), 'Báo lỗi')
     assert.match(await $('h1').innerText(), /tiếng Anh/)
     assert.equal(await $('#target').getAttribute('lang'), 'en')
     assert.match(await $('#source').innerText(), /ba giờ/)
@@ -61,6 +65,10 @@ try {
     assert.doesNotMatch(await $('#target').innerText(), /Bericht/)
     await $('#lang').click()
     assert.equal(await $('html').getAttribute('lang'), 'en')
+    assert.equal(await $('#whats-new h2').textContent(), 'What’s new')
+    assert.equal(await $('#modes h2').textContent(), 'Compare translation modes')
+    assert.equal(await $('.requirements h3').textContent(), 'System requirements')
+    assert.equal(await $('#faq a[href$="?template=bug_report.yml"]').textContent(), 'Report a bug')
     assert.match(await $('h1').innerText(), /German/)
     await layout()
     await $('#en').click()
@@ -70,12 +78,13 @@ try {
       assert.ok(await $('nav').isVisible())
     }
     await $('nav a[href="#guide"]').click()
-    for (const button of await $('#steps button').all()) {
+    const shots = ['get-started-580.png', 'speak-580.png', 'two-way-580.png', 'history-580.png']
+    for (const [i, button] of (await $('#steps button').all()).entries()) {
       await button.click()
       assert.equal(await button.getAttribute('aria-pressed'), 'true')
       await $('#shot').evaluate(img => img.decode())
-      assert.doesNotMatch(await $('#shot').getAttribute('src'), /light|^history\.png/)
-      assert.ok(await $('#caption').innerText())
+      assert.equal(await $('#shot').getAttribute('src'), shots[i])
+      assert.match(await $('#caption').innerText(), /^V-Bridge 5\.8\.0 · /)
     }
     await $('#zoom').click()
     assert.ok(await $('dialog').isVisible())
@@ -84,7 +93,7 @@ try {
     assert.ok(await $('details[open] p').first().isVisible())
     await layout()
     assert.deepEqual(errors, [])
-    console.log(width, 'VI/EN, German, both directions, T, guide, FAQ, release links and layout OK')
+    console.log(width, 'VI/EN, German, both directions, T, guide, FAQ, release information, modes and layout OK')
     await page.close()
   }
 } finally { await browser.close() }

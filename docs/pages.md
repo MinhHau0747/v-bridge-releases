@@ -32,6 +32,10 @@ All five v5.8.0 asset URLs returned HTTP 200 with the expected sizes. The four p
 
 The [aurora deployment](https://github.com/MinhHau0747/v-bridge-releases/commit/dfdee63d007ce3b4cb80ec5fea3535602eaf3481) passed the public Chromium checks at all five viewport widths. Eleven public assets matched Git. The follow-up mobile adjustment fades the arc earlier to keep it clear of the Vietnamese text at 320 px.
 
+### Current guide
+
+The 5.8.0 guide uses sample conversations and current captures of setup, speaking, listening and history. The site includes a mode comparison, Eco prerequisites, system requirements and links to feedback forms. Historical media stays available to readers of earlier releases.
+
 ### Updating the website
 
 From this public repository, use Node.js and Playwright with Chromium installed. Run `node scripts/check-pages.mjs` locally or pass the live URL as the first argument. Set `CHROMIUM` to override the executable path. For each new version, update release URLs, sizes and screenshot labels in `site/index.html` and `site/app.js` together with the README.

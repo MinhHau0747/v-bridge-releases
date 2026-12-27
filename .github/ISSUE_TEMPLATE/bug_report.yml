@@ -1,0 +1,77 @@
+name: Bug report / Báo lỗi
+description: Report a reproducible Windows app or documentation problem in English or Vietnamese.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Vietnamese is welcome. Check the [troubleshooting guide](https://github.com/MinhHau0747/v-bridge-releases/blob/main/TROUBLESHOOTING.md) and existing issues first.
+        **Do not include API keys, real meeting recordings/transcripts, voice samples, or unredacted logs.** Use invented phrases and cropped screenshots. Report exposed keys, unintended capture and other sensitive issues [privately](https://github.com/MinhHau0747/v-bridge-releases/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: App version / Phiên bản
+      description: Copy the version shown in V-Bridge. For a documentation-only issue, say so and link the page below.
+      placeholder: "5.8.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package / Gói cài đặt
+      options:
+        - Portable
+        - Lite installer
+        - Full installer
+        - Other or unknown / Khác hoặc chưa rõ
+        - Documentation only / Chỉ tài liệu
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build / Phiên bản và build Windows
+      description: Find it with winver. Do not include your name, device name or license details.
+      placeholder: "Windows 11, build ..."
+  - type: textarea
+    id: setup
+    attributes:
+      label: Relevant setup / Cấu hình liên quan
+      description: Include only what applies. Do not include keys or account identifiers.
+      placeholder: |
+        Direction: Vietnamese → English/German, or English/German → Vietnamese
+        Service: Gemini Live / Eco / local Whisper / Ling / other
+        Voice engine and mode:
+        Meeting app; app capture (◉) or playback-device capture:
+        Physical mic → V-Bridge output → meeting mic; headphones:
+        Optional CPU/GPU engine; NVIDIA GPU if relevant:
+        Interface language and display scaling for UI issues:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Các bước tái hiện
+      description: Use an invented test phrase. For documentation, include the page and heading.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Say the test phrase ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / Kết quả mong đợi
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / Kết quả thực tế
+      description: Include the exact error without personal details. For voice clipping/delay, compare the first phrase after startup with a repeated phrase; say whether audio or highlighting is affected.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted evidence and workarounds / Minh chứng đã che thông tin và cách đã thử
+      description: Optional. Crop screenshots and remove meeting links, names, email addresses, identifying paths and credentials. Share only a minimal redacted log excerpt if needed.
