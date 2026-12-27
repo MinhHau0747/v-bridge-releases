@@ -297,6 +297,71 @@ footer .brand { margin-right:auto }
   .workspace { min-height:233px }
   .transcript { padding-bottom:0 }
 }
+/* The head leads each streak to the lower left. Only transform and opacity animate. */
+#meteors {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  mask-image:linear-gradient(transparent 51px,#000 82px,#000 160px,transparent 258px);
+}
+#meteors i {
+  --angle:-24deg;
+  --travel:clamp(240px,32vw,560px);
+  --trail:clamp(95px,14vw,242px);
+  position:absolute;
+  top:25px;
+  left:56%;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:white;
+  color:#94faff;
+  box-shadow:0 0 4px 1px white,0 0 9px 2px currentColor,0 0 19px 4px currentColor;
+  opacity:0;
+  animation:shooting-star 14s linear .35s infinite;
+}
+#meteors i::before, #meteors i::after {
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  translate:0 -50%;
+  width:var(--trail);
+  height:3px;
+  transform-origin:left center;
+  background:linear-gradient(90deg,#fff 0%,currentColor 18%,transparent 100%);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+  animation:meteor-tail 14s linear infinite;
+  animation-delay:inherit;
+}
+#meteors i::after { height:10px; opacity:.55; filter:blur(4px); clip-path:none }
+#meteors i:nth-child(2) { left:42%; top:52px; --travel:26vw; --trail:9vw; --angle:-19deg; color:#c5b3ff; animation-delay:.68s; width:2px; height:2px }
+#meteors i:nth-child(3) { left:99%; top:25px; --angle:-18deg; color:#e7c2ff; animation-delay:3.3s }
+#meteors i:nth-child(4) { left:28%; top:20px; --angle:-22deg; --trail:11vw; color:#b0ceff; animation-delay:6.1s }
+#meteors i:nth-child(5) { left:74%; top:12px; --travel:38vw; --angle:-21deg; color:#91ffde; animation-delay:8.5s }
+#meteors i:nth-child(6) { left:105%; top:41px; --travel:23vw; --angle:-33deg; --trail:10vw; color:#beaaff; animation-delay:11.5s }
+@keyframes shooting-star {
+  0% { transform:rotate(var(--angle)) translateX(0); opacity:0 }
+  1.6% { opacity:.85 }
+  3.5%,4.6% { opacity:1 }
+  8%,100% { transform:rotate(var(--angle)) translateX(calc(-1 * var(--travel))); opacity:0 }
+}
+@keyframes meteor-tail {
+  0%,8%,100% { transform:scaleX(0) }
+  3%,4% { transform:scaleX(1) }
+  5% { transform:scaleX(.9) }
+}
+@media(max-width:899px) {
+  #meteors { mask-image:linear-gradient(transparent 40px,#000 66px,#000 98px,transparent 143px) }
+  #meteors i:nth-child(n) { --travel:min(82vw,395px); --trail:min(36vw,170px); --angle:-20deg; top:3%; left:80% }
+  #meteors i:nth-child(2n) { --travel:min(67vw,300px); --angle:-28deg; --trail:min(21vw,125px); top:3%; left:63% }
+  #meteors i:nth-child(3n) { top:6%; left:105%; --angle:-17deg }
+}
+@media(prefers-reduced-motion:reduce) {
+  #meteors { display:none }
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after { animation:none!important; scroll-behavior:auto; transition:none!important }
 }

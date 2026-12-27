@@ -4,6 +4,8 @@
 
 [Conversation demo and playback checks](pages-dialogue.md)
 
+[Shooting stars and reduced motion checks](pages-meteors.md)
+
 ## Launch checklist
 
 - [x] Confirm v5.8.0 packages, privacy notes, screenshot versions and license boundaries. Use only the public release repository.
