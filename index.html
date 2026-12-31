@@ -14,7 +14,7 @@
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css?v=8">
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
 </head>
 <body id="top">
 <div class="sky">
@@ -186,6 +186,7 @@
         <a class="button secondary" href="https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Setup-win-x64.exe"><svg class="ico download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span data-en="Get Full">Tải Full</span></a></article>
     </div>
     <div class="extra">
+      <a href="#ai-recreation"><span data-en="AI and the app license">Quy định về AI</span></a>
       <a href="https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/MeetingVoiceBridge-v5-Whisper-CPU-win-x64.zip"><svg class="ico download" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span data-en="Whisper CPU add-on">Gói bổ sung Whisper CPU</span> · 369.5 MB</a>
       <a href="https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/SHA256SUMS.txt">SHA-256 <svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a href="https://github.com/MinhHau0747/v-bridge-releases/releases/tag/v5.8.1"><span data-en="Release notes">Ghi chú phát hành</span><svg class="ico ext" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -209,6 +210,12 @@
     </div>
   </div>
   <div><details><summary><span data-en="Is V-Bridge free?">V-Bridge có miễn phí không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="The EULA allows free personal and work use. Cloud providers may charge separately. Gemini Live requires an API key and internet access.">Bạn được sử dụng ứng dụng miễn phí cho cá nhân và công việc theo EULA. Dịch vụ đám mây có thể tính phí riêng. Gemini Live cần khóa API và kết nối mạng.</p></details>
+    <details id="ai-recreation">
+      <summary><span data-en="Can I use AI to recreate V-Bridge?">Tôi có thể dùng AI để tái tạo V-Bridge không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p data-en="Section 3.1 requires prior written permission from the publisher to use AI to copy or recreate any part of V-Bridge’s proprietary code, interface or documentation. This includes giving a local or online AI tool an executable or screenshots for that purpose.">Theo mục 3.1, bạn cần được bên phát hành cho phép trước bằng văn bản để dùng AI sao chép hoặc tái tạo toàn bộ hay một phần mã, giao diện hoặc tài liệu riêng của V-Bridge. Điều này bao gồm việc đưa tệp thực thi hoặc ảnh chụp màn hình cho AI chạy trên máy hay trực tuyến nhằm mục đích đó.</p>
+      <p data-en="AI help with setup, safety checks or troubleshooting is outside this restriction when the goal is unrelated to copying or recreation. Mandatory legal rights and the rights in Section 4 are preserved.">Mục này không hạn chế việc dùng AI để tìm hiểu cách sử dụng, kiểm tra an toàn hoặc chẩn đoán lỗi nếu không nhằm sao chép hay tái tạo. Các quyền bắt buộc theo luật và quyền nêu tại mục 4 vẫn được bảo lưu.</p>
+      <p><a href="https://github.com/MinhHau0747/v-bridge-releases/blob/main/EULA-Bridge.txt"><span data-en="Read the EULA revised December 31, 2026">Xem EULA sửa đổi ngày 31/12/2026</span></a> · <a href="https://github.com/MinhHau0747/v-bridge-releases/blob/v5.8.1/EULA-Bridge.txt"><span data-en="EULA included with 5.8.1">EULA đi kèm bản 5.8.1</span></a></p>
+    </details>
     <details><summary><span data-en="Can I translate offline?">Tôi có thể dịch ngoại tuyến không?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p><span data-en="Local Whisper supports offline Vietnamese to English speech. Incoming translation needs internet access.">Whisper trên máy hỗ trợ dịch lời nói từ tiếng Việt sang tiếng Anh ngoại tuyến. Chiều nghe cần kết nối mạng.</span> <a href="#modes" data-en="Compare translation modes">So sánh các chế độ dịch</a></p></details>
     <details><summary><span data-en="Why can only I hear the translation?">Vì sao chỉ mình tôi nghe được bản dịch?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="The setup preview plays only on your device. Select the virtual mic during a call. With VB-CABLE, send translated audio to CABLE Input in V-Bridge and pick CABLE Output in the call.">Trong Bắt đầu, bản dịch thử chỉ phát trên máy của bạn. Khi họp, chọn đúng mic ảo. Nếu dùng VB-CABLE, V-Bridge gửi âm thanh đến CABLE Input, ứng dụng họp nhận từ CABLE Output.</p></details>
     <details><summary><span data-en="Where does meeting data go?">Dữ liệu cuộc họp đi đâu?</span><svg class="ico down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p data-en="Get permission before processing audio. Your service may receive audio, text and context. App capture can include several tabs, and device capture can include notifications. Check recording and listening settings before a call.">Xin phép người tham gia trước khi xử lý âm thanh. Dịch vụ bạn chọn có thể nhận âm thanh, văn bản và ngữ cảnh. Nguồn ứng dụng có thể gồm nhiều tab. Nguồn thiết bị có thể gồm cả thông báo. Kiểm tra nguồn và chế độ ghi trước cuộc gọi.</p></details>
