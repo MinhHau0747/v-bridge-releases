@@ -14,6 +14,17 @@ Choose **Portable** to extract and run, **Lite** for a Start menu shortcut and u
 
 The [app agreement](EULA-Bridge.txt) permits free personal and work use. Cloud translation and voice providers have separate accounts, quotas, billing and eligibility rules. A working API key does not guarantee free usage. Check the selected provider's current terms and usage dashboard before a long call, especially for cloud cloned voices. V-Bridge does not set those prices. VB-CABLE and optional components also have their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
 
+## Can I use AI to analyze V-Bridge?
+
+The purpose matters. Under [Section 3.1 of the app EULA](EULA-Bridge.txt), you need the publisher’s prior written permission to use a local or online AI tool to copy or recreate all or part of V-Bridge’s proprietary code, interface or documentation.
+
+- **Recreating the app** includes giving an AI tool the installer, executable, app folder, resources, screenshots or screen recordings to analyze for that purpose.
+- **Getting help** with setup, a safety check or troubleshooting falls outside this restriction when the goal is unrelated to copying or recreation. Remove personal data, credentials and meeting content before sharing anything.
+
+Mandatory legal rights and the rights described in Section 4 are preserved. The [public documentation license](LICENSE.md) remains separate.
+
+**Tiếng Việt** · Cần được bên phát hành cho phép trước bằng văn bản nếu dùng AI để sao chép hoặc tái tạo Phần Bridge. Mục 3.1 không hạn chế việc dùng AI để hỗ trợ sử dụng, kiểm tra an toàn hoặc chẩn đoán lỗi nếu không nhằm sao chép hoặc tái tạo.
+
 ## Can I use it without an API key or internet?
 
 **Vietnamese → English with local Whisper and Windows speech** can run without a cloud key or internet after the required files and Windows voice are installed. Follow [Use Whisper offline](README.md#use-whisper-offline). Incoming listening is configured separately.

@@ -13,6 +13,14 @@ Bạn được cấp quyền không độc quyền, miễn phí để cài đặ
 
 Bạn không được bán lại, thu phí để phân phối bộ cài có chứa Phần Bridge hoặc cấp phép lại Phần Bridge khi chưa có sự cho phép bằng văn bản của bên có quyền. Bạn không được dịch ngược, tháo rời mã hoặc dùng cách khác để tái tạo mã nguồn của Phần Bridge, trừ trường hợp pháp luật áp dụng cho phép thực hiện việc đó bất kể điều khoản này.
 
+3.1. Không dùng AI để tái tạo V-Bridge
+
+Nếu chưa được bên phát hành cho phép trước bằng văn bản, bạn không được sử dụng công cụ trí tuệ nhân tạo (AI), dù chạy trên máy hay trực tuyến, để sao chép hoặc tái tạo toàn bộ hoặc một phần mã, giao diện hoặc tài liệu riêng thuộc Phần Bridge.
+
+Điều này bao gồm việc tải lên, cung cấp hoặc cho phép công cụ AI truy cập bộ cài, tệp thực thi, thư mục ứng dụng, tài nguyên, ảnh chụp hoặc bản ghi màn hình để quét, phân tích hay trích xuất thông tin nhằm thực hiện việc sao chép hoặc tái tạo nêu trên.
+
+Mục 3.1 không hạn chế việc dùng AI cho mục đích khác, chẳng hạn như tìm hiểu cách sử dụng, kiểm tra an toàn hoặc chẩn đoán lỗi, nếu không nhằm sao chép hoặc tái tạo Phần Bridge. Các quyền bắt buộc theo pháp luật áp dụng và các quyền nêu tại mục 4 vẫn được bảo lưu.
+
 4. Cicada và các thành phần bên thứ ba
 
 Bridge được phát triển dựa trên Cicada, phát hành theo Apache License 2.0. Giấy phép đó được giữ nguyên trong LICENSE-Apache-2.0.txt. Whisper, Whisper.cpp, PhoWhisper và các thành phần NVIDIA đi kèm tuân theo giấy phép riêng có trong bộ cài hoặc thư mục của thành phần. Nếu các điều khoản khác nhau, giấy phép của thành phần đó áp dụng đối với thành phần đó. Các giới hạn tại mục 3 không làm giảm quyền mà bạn được cấp theo các giấy phép này.

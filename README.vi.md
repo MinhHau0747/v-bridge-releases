@@ -93,4 +93,10 @@ Xin phép trước khi chia sẻ âm thanh hoặc dùng mẫu giọng. Nguồn �
 
 [Hỏi đáp](FAQ.md) · [Khắc phục sự cố](TROUBLESHOOTING.md) · [Báo lỗi hoặc góp ý](https://github.com/MinhHau0747/v-bridge-releases/issues/new/choose) · [Quyền riêng tư](PRIVACY.md) · [Báo cáo bảo mật riêng tư](SECURITY.md)
 
+## Điều khoản ứng dụng
+
+**Dùng AI để sao chép hoặc tái tạo V-Bridge.** [Mục 3.1](EULA-Bridge.txt) yêu cầu bên phát hành cho phép trước bằng văn bản nếu dùng AI để sao chép hoặc tái tạo toàn bộ hay một phần mã, giao diện hoặc tài liệu riêng của V-Bridge. Quy định này bao gồm cả việc đưa tệp thực thi hoặc ảnh chụp màn hình cho AI nhằm mục đích đó. Bạn vẫn có thể dùng AI để tìm hiểu cách sử dụng, kiểm tra an toàn hoặc chẩn đoán lỗi khi không nhằm sao chép hay tái tạo.
+
+Bản sửa đổi ngày 31/12/2026 được công bố sau khi phát hành 5.8.1. [EULA đi kèm gói 5.8.1](https://github.com/MinhHau0747/v-bridge-releases/blob/v5.8.1/EULA-Bridge.txt) vẫn được giữ nguyên.
+
 Ứng dụng sử dụng [EULA riêng](EULA-Bridge.txt). [Apache-2.0](LICENSE.md) chỉ áp dụng cho văn bản gốc thuộc quyền của tác giả trong tài liệu Markdown công khai. Xem [thông báo thành phần bên thứ ba](THIRD_PARTY_NOTICES.md).

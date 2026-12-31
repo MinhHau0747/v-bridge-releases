@@ -1,5 +1,9 @@
 const byId = id => document.getElementById(id)
 const root = document.documentElement
+const aiTerms = byId('ai-recreation')
+if (location.hash === '#ai-recreation') aiTerms.open = true
+document.querySelector('a[href="#ai-recreation"]').addEventListener('click', () => { aiTerms.open = true })
+
 const phrases = [...document.querySelectorAll('[data-en]')]
 phrases.forEach(node => { node.dataset.vi = node.textContent })
 const choose = (vi, en) => root.lang === 'vi' ? vi : en

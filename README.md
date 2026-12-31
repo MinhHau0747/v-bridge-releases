@@ -127,6 +127,10 @@ To avoid saving per-turn history, turn off **both** text history in **Settings**
 
 The Windows application is proprietary and governed by the [V-Bridge EULA](EULA-Bridge.txt). [Apache-2.0](LICENSE.md) covers only original public Markdown documentation text owned by the author. It excludes the app, source code, binaries, branding, screenshots, animations, videos, license texts and third-party material.
 
+**AI-assisted copying.** [Section 3.1](EULA-Bridge.txt) requires prior written permission from the publisher to use AI to copy or recreate any part of V-Bridge’s proprietary code, interface or documentation. This includes supplying an executable or screenshots to an AI tool for that purpose. [Examples and exceptions](FAQ.md#can-i-use-ai-to-analyze-v-bridge).
+
+The December 31, 2026 revision was published after 5.8.1. The [EULA bundled with 5.8.1](https://github.com/MinhHau0747/v-bridge-releases/blob/v5.8.1/EULA-Bridge.txt) is unchanged.
+
 Based on [Cicada](https://github.com/wquguru/cicada). See [third-party notices](THIRD_PARTY_NOTICES.md) for component licenses.
 
 © 2026 dominhhau.

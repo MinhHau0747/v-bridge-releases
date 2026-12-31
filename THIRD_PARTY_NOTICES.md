@@ -1,6 +1,6 @@
 # Third-party notices
 
-© 2026 dominhhau. The [V-Bridge agreement](EULA-Bridge.txt) covers the original Bridge portions described in that agreement. Each component below keeps its own terms. The restrictions in section 3 of that agreement do not reduce rights granted by those component licenses. The original public documentation text has its separate [documentation license](LICENSE.md).
+© 2026 dominhhau. The [V-Bridge agreement](EULA-Bridge.txt) covers the original Bridge portions described in that agreement. Each component below keeps its own terms. The restrictions in Section 3, including the AI restriction in Section 3.1, do not reduce rights granted by those component licenses. The original public documentation text has its separate [documentation license](LICENSE.md).
 
 ## Notices supplied with Windows packages
 
