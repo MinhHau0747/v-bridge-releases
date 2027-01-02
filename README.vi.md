@@ -4,6 +4,10 @@
 
 **Bạn nói tiếng Việt, người bên kia nghe tiếng Anh hoặc tiếng Đức.** Khi họ trả lời, bạn có thể đọc phụ đề hoặc nghe bản dịch tiếng Việt ngay trong cuộc họp.
 
+**[Tải V-Bridge từ Microsoft Store](https://apps.microsoft.com/detail/9PM3J1706SX2)**
+
+Bản Store miễn phí có sẵn Whisper CPU. Nếu muốn dùng GPU NVIDIA, bạn chọn bản Full trên GitHub.
+
 **[Tải Portable · 78,8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip)** · [Thử hội thoại mẫu](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Hướng dẫn nhanh](#cuộc-gọi-đầu-tiên)
 
 ![Câu hỏi tiếng Anh, phụ đề tiếng Việt và câu trả lời mẫu](assets/two-way-580-light.png)

@@ -34,6 +34,8 @@ try {
     assert.equal(await $('.github.ico').last().evaluate(icon => getComputedStyle(icon).paddingLeft), '0px')
     if (width < 800) assert.equal(await page.evaluate(() => document.getAnimations().length), 0)
     assert.equal(await $('html').getAttribute('lang'), 'vi')
+    assert.deepEqual(await $('a.button[href="https://apps.microsoft.com/detail/9PM3J1706SX2"]').allTextContents(),
+      ['Tải từ Microsoft Store', 'Tải từ Microsoft Store'])
     assert.equal(await $('#whats-new h2').textContent(), 'Có gì mới?')
     assert.equal(await $('#modes h2').textContent(), 'So sánh các chế độ dịch')
     assert.equal(await $('.requirements h3').textContent(), 'Yêu cầu hệ thống')
@@ -73,6 +75,8 @@ try {
     assert.doesNotMatch(await $('#target').innerText(), /Bericht/)
     await $('#lang').click()
     assert.equal(await $('html').getAttribute('lang'), 'en')
+    assert.deepEqual(await $('a.button[href="https://apps.microsoft.com/detail/9PM3J1706SX2"]').allTextContents(),
+      ['Get it from Microsoft Store', 'Get it from Microsoft Store'])
     assert.equal(await $('#whats-new h2').textContent(), 'What’s new')
     assert.match(await $('.release-highlights').innerText(), /Settings → Updates → What’s New/)
     assert.equal(await $('#modes h2').textContent(), 'Compare translation modes')

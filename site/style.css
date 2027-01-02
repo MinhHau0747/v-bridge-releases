@@ -38,7 +38,7 @@ h1,h2 { letter-spacing:-.064em; font-weight:700; line-height:1.2 }
 h1 { margin:26px 0 23px; font-size:clamp(40px,4.42vw,62px); white-space:nowrap }
 em { font-style:normal; background:linear-gradient(98deg,#62eed2 0%,#81dcfb 28%,#aeaaff 64%,#e8acff 98%); color:transparent; background-clip:text; padding-right:.06em }
 .intro p { color:var(--sub); max-width:510px; width:92%; font-size:18px; line-height:1.74; letter-spacing:-.25px; text-wrap:pretty }
-.actions { gap:14px; margin-top:33px }
+.actions { flex-wrap:wrap; gap:14px; margin-top:33px }
 .button { font-weight:600; padding:0 24px; min-height:56px; font-size:15px; border-radius:17px; gap:11px; letter-spacing:-.25px }
 .primary { color:white; background:linear-gradient(160deg,#8956e8,#6834c9 88%); box-shadow:0 9px 18px #6136e44d,inset 0 1px 2px #fff3 }
 .primary:hover { color:white; box-shadow:0 10px 26px #835df883; transform:translateY(-2px) }
@@ -46,6 +46,7 @@ em { font-style:normal; background:linear-gradient(98deg,#62eed2 0%,#81dcfb 28%,
 .secondary:hover,a.github:hover { background:#b4b4ff16; border-color:#a799cd }
 .play { width:16px }
 .hint { display:flex; justify-content:flex-start; font-size:13px; color:#bfc3df; margin-top:19px; gap:7px }
+.hint a { color:inherit; text-decoration:underline; text-underline-offset:3px }
 .hint .ico { color:#a9a1f4 }
 #demo { position:relative; text-align:center; isolation:isolate }
 #demo:before { content:''; position:absolute; inset:-25% -38%; z-index:-1; pointer-events:none; background:radial-gradient(ellipse 36% 39% at 64% 40%,#5127cc12,transparent),radial-gradient(ellipse 45% 42% at 45% 58%,#714cdd26,transparent) }

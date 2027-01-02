@@ -12,6 +12,10 @@ Speak Vietnamese. Your team hears English or German. Follow their replies in Vie
   <a href="EULA-Bridge.txt"><img alt="Free to use" src="https://img.shields.io/badge/free_to_use-238636"></a>
 </p>
 
+**[Get V-Bridge from Microsoft Store](https://apps.microsoft.com/detail/9PM3J1706SX2)**
+
+The free Store edition includes Whisper CPU. For NVIDIA GPU support, choose Full on GitHub.
+
 **[Download Portable · 78.8 MB](https://github.com/MinhHau0747/v-bridge-releases/releases/download/v5.8.1/V-Bridge-5.8.1-Portable-win-x64.zip)** · [Try the demo](https://minhhau0747.github.io/v-bridge-releases/#demo) · [Website](https://minhhau0747.github.io/v-bridge-releases/) · [Quick start](#set-up-your-first-call)
 
 ![V-Bridge showing an English question, Vietnamese captions and a translated reply](assets/two-way-580.gif)
